@@ -1187,7 +1187,26 @@ namespace BroMakerLib.Vanilla.Bros
             {
                 wasFire = !wasFire;
             }
+            bool guardSpecialFrame = health > 0 && specialAbility != null && ((IAbilityOwner)this).UsingSpecial;
+            int savedFrame = frame;
+            float savedCounter = counter;
+            float savedFrameRate = frameRate;
+            bool savedThrowing = throwingHeldObject;
+            bool savedGunActive = gunSprite != null && gunSprite.gameObject.activeSelf;
             base.RunFiring();
+            // A host's fire loop that moves the shared frame forward would carry an attached special past its exact-frame trigger.
+            if (guardSpecialFrame && ((IAbilityOwner)this).UsingSpecial && (frame > savedFrame || (throwingHeldObject && !savedThrowing)))
+            {
+                frame = savedFrame;
+                frameRate = savedFrameRate;
+                throwingHeldObject = savedThrowing;
+                if (gunSprite != null)
+                {
+                    gunSprite.gameObject.SetActive(savedGunActive);
+                }
+                ChangeFrame();
+                counter = savedCounter;
+            }
             if (replayEdge)
             {
                 wasFire = !wasFire;
