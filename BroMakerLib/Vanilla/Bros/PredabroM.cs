@@ -41,6 +41,20 @@ namespace BroMakerLib.Vanilla.Bros
 
         private bool abilityUsingSpecial;
 
+        private static readonly HarmonyLib.AccessTools.FieldRef<Predabro, bool> selfDestructedRef = HarmonyLib.AccessTools.FieldRefAccess<Predabro, bool>("selfDestructed");
+
+        private static readonly HarmonyLib.AccessTools.FieldRef<Predabro, bool> notConsideredDeadRef = HarmonyLib.AccessTools.FieldRefAccess<Predabro, bool>("notConsideredDead");
+
+        public override void CheckDestroyed()
+        {
+            // A bro that can't gib survives the blast as a body, and the countdown that would end its alive hold no longer runs.
+            if (selfDestructedRef(this))
+            {
+                notConsideredDeadRef(this) = false;
+            }
+            base.CheckDestroyed();
+        }
+
         private void RebuildAbilitiesArray()
         {
             int n = 2 + passives.Count;
