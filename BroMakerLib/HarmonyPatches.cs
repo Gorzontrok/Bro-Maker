@@ -784,14 +784,14 @@ namespace BroMakerLib
         }
     }
 
-    // Fix grenades thrown by custom bros not having trails setup correctly
+    // The game's networked spawn instantiates only a prefab on its spawn list, so any other prefab spawns locally, with no network id
     [HarmonyPatch(typeof(ProjectileController), "SpawnGrenadeOverNetwork")]
     internal static class ProjectileController_SpawnGrenadeOverNetwork_Patch
     {
         public static bool Prefix(ref Grenade grenadePrefab, ref MonoBehaviour firedBy, ref float x, ref float y, ref float radius, ref float force, ref float xI, ref float yI,
             ref int playerNum, ref float lifeM, ref Grenade __result)
         {
-            if (!Main.enabled || !(firedBy is ICustomHero))
+            if (!Main.enabled || InstantiationController.GetPrefabIndex(grenadePrefab.gameObject) >= 0)
             {
                 return true;
             }
@@ -805,14 +805,14 @@ namespace BroMakerLib
         }
     }
 
-    // Fix airstrike projectiles not working when airstrike grenade is spawned locally
+    // The game's networked spawn instantiates only a prefab on its spawn list, so any other prefab spawns locally, with no network id
     [HarmonyPatch(typeof(ProjectileController), "SpawnProjectileOverNetwork")]
     internal static class ProjectileController_SpawnProjectileOverNetwork_Patch
     {
         public static bool Prefix(ref Projectile prefab, ref MonoBehaviour FiredBy, ref float x, ref float y, ref float xI, ref float yI, ref bool synced, ref int playerNum,
             ref bool AddTemporaryPlayerTarget, ref bool executeImmediately, ref float _zOffset, ref Projectile __result)
         {
-            if (!Main.enabled || !(FiredBy is ICustomHero))
+            if (!Main.enabled || InstantiationController.GetPrefabIndex(prefab.gameObject) >= 0)
             {
                 return true;
             }
