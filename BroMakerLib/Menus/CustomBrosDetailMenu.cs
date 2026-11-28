@@ -38,6 +38,10 @@ namespace BroMakerLib.Menus
         public static CustomBrosDetailMenu Show(StoredHero hero, CustomBrosGridMenu gridMenu)
         {
             CustomBrosDetailMenu detailMenu = Show<CustomBrosDetailMenu>(gridMenu, null, hero.name);
+            if (detailMenu == null)
+            {
+                return null;
+            }
 
             detailMenu.currentHero = hero;
             detailMenu.parentGridMenu = gridMenu;
@@ -469,9 +473,10 @@ namespace BroMakerLib.Menus
 
         private void PlayUnlockLevel()
         {
-            SetReturnTarget(parentGridMenu);
-
-            BroUnlockManager.LoadUnlockLevel(currentHero.name);
+            if (BroUnlockManager.LoadUnlockLevel(currentHero.name))
+            {
+                SetReturnTarget(parentGridMenu);
+            }
         }
 
         protected override void OnDestroy()
