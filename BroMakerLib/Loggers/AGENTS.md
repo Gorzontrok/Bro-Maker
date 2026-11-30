@@ -14,7 +14,7 @@
 
 ## Catches around mod code
 
-A catch around a call into mod code through reflection or a callback passes `ex` to `Error` or `Warning`. When `IsIncompatibleAssembly(ex)` finds a missing member, access or type-load exception anywhere in the inner chain, either call records an Error and appends `FormatIncompatibleAssemblyMessage(mod, ex)` (the mod needs rebuilding against the current BroMaker) as the cause unless the message already contains `MissingCodePhrase`, so a `Warning` catch still surfaces an incompatible mod as an Error.
+A catch around a call into mod code passes `ex` to `Error` or `Warning`. When `IsIncompatibleAssembly(ex)` finds a missing member, access or type-load exception anywhere in the inner chain, either call records an Error and appends `FormatIncompatibleAssemblyMessage(mod, ex)` (the mod needs rebuilding against the current BroMaker) as the cause unless the message already contains `MissingCodePhrase`, so a `Warning` catch still surfaces an incompatible mod as an Error.
 
 ## Collector
 
