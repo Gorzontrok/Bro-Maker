@@ -1,5 +1,6 @@
 using BroMakerLib.Abilities;
 using BroMakerLib.Attributes;
+using BroMakerLib.Vanilla.Passives;
 using HarmonyLib;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -130,6 +131,8 @@ namespace BroMakerLib.Vanilla.Specials
 
         public AudioClip jetpackLiftSound;
         public AudioClip jetpackDiveSound;
+
+        /// <summary>With the `Brocketeer` passive attached, the passive's `jetpackSideDirection` applies instead.</summary>
         public Vector3 jetpackSideDirection = new Vector3(160f, -330f, 0f);
 
         [JsonIgnore] private float stampDelay;
@@ -171,6 +174,16 @@ namespace BroMakerLib.Vanilla.Specials
         {
             get
             {
+                TheBrocketeerPassive brocketeerPassive = hero != null ? hero.GetPassive<TheBrocketeerPassive>() : null;
+                if (brocketeerPassive != null && brocketeerPassive.jetpackAudio != null)
+                {
+                    if (ownedDiveAudio != null)
+                    {
+                        Object.Destroy(ownedDiveAudio);
+                        ownedDiveAudio = null;
+                    }
+                    return brocketeerPassive.jetpackAudio;
+                }
                 if (owner is TheBrocketeer)
                 {
                     AudioSource nativeAudio = jetpackAudioRef((TheBrocketeer)owner);
@@ -246,19 +259,27 @@ namespace BroMakerLib.Vanilla.Specials
                 if (onGround)
                 {
                     owner.yI = 300f;
-                    owner.CallMethod("CreateBlastOffFlames", Y);
-                    owner.yI += 100f;
-                    TheBrocketeer nativeBrocketeer = owner as TheBrocketeer;
-                    if (nativeBrocketeer != null)
+                    TheBrocketeerPassive brocketeerPassive = hero.GetPassive<TheBrocketeerPassive>();
+                    if (brocketeerPassive != null)
                     {
-                        nativeBrocketeer.SetFieldValue("hoverSinCounter", nativeBrocketeer.hoverSinStart);
-                        nativeBrocketeer.SetFieldValue("hoverTime", nativeBrocketeer.hoverDuration);
+                        brocketeerPassive.BlastOff();
                     }
-                    AudioSource diveAudio = DiveAudio;
-                    if (diveAudio != null)
+                    else
                     {
-                        diveAudio.pitch = 1f;
-                        diveAudio.volume = 0.13f;
+                        owner.CallMethod("CreateBlastOffFlames", Y);
+                        owner.yI += 100f;
+                        TheBrocketeer nativeBrocketeer = owner as TheBrocketeer;
+                        if (nativeBrocketeer != null)
+                        {
+                            nativeBrocketeer.SetFieldValue("hoverSinCounter", nativeBrocketeer.hoverSinStart);
+                            nativeBrocketeer.SetFieldValue("hoverTime", nativeBrocketeer.hoverDuration);
+                        }
+                        AudioSource diveAudio = DiveAudio;
+                        if (diveAudio != null)
+                        {
+                            diveAudio.pitch = 1f;
+                            diveAudio.volume = 0.13f;
+                        }
                     }
                 }
             }
@@ -270,6 +291,10 @@ namespace BroMakerLib.Vanilla.Specials
 
         public override bool HandleJump(bool wallJump)
         {
+            if (hero.GetPassive<TheBrocketeerPassive>() != null)
+            {
+                return base.HandleJump(wallJump);
+            }
             if (owner.left)
             {
                 currentJetpackDirection = jetpackSideDirection;
@@ -293,8 +318,8 @@ namespace BroMakerLib.Vanilla.Specials
 
         public override bool HandleCanAirDash(DirectionEnum direction, ref bool result)
         {
-            // Clamp to Down only when this special granted the airdash; owners that could already airdash keep their own directions.
-            if (ownerAirdashRecorded && !ownerCouldAirdash && direction != DirectionEnum.Down)
+            // Clamp to Down only when this special granted the airdash.
+            if (ownerAirdashRecorded && !ownerCouldAirdash && direction != DirectionEnum.Down && hero.GetPassive<AirdashPassive>() == null)
             {
                 result = false;
                 return false;
@@ -375,13 +400,14 @@ namespace BroMakerLib.Vanilla.Specials
                 {
                     suspendedAirdashDelayRef((TheBrocketeer)owner) = suspendedAirdashDelay;
                 }
-                if (!owner.buttonJump || !(owner is TheBrocketeer))
+                if (!owner.buttonJump || !(owner is TheBrocketeer || hero.GetPassive<TheBrocketeerPassive>() != null))
                 {
                     jetPackFlameCounter += hero.DeltaTime;
                     if (jetPackFlameCounter > 0.0225f)
                     {
                         jetPackFlameCounter -= 0.02f;
-                        hero.CreateJetpackFlames(currentJetpackDirection);
+                        TheBrocketeerPassive brocketeerPassive = hero.GetPassive<TheBrocketeerPassive>();
+                        hero.CreateJetpackFlames(brocketeerPassive != null ? brocketeerPassive.currentJetpackDirection : currentJetpackDirection);
                     }
                 }
                 lastFlamePos = new Vector3(X, Y, 0f);
@@ -584,7 +610,7 @@ namespace BroMakerLib.Vanilla.Specials
 
         public override void HandleAfterLand()
         {
-            if (landingFromDive && hero.PressedJumpInAirSoJumpIfTouchGroundGrace > 0f && owner.yI <= 0f)
+            if (landingFromDive && hero.GetPassive<TheBrocketeerPassive>() == null && hero.PressedJumpInAirSoJumpIfTouchGroundGrace > 0f && owner.yI <= 0f)
             {
                 hero.Jump(true);
             }
@@ -595,7 +621,10 @@ namespace BroMakerLib.Vanilla.Specials
         {
             if (ownerAirdashRecorded)
             {
-                hero.CanAirdash = ownerCouldAirdash;
+                if (hero.GetPassive<AirdashPassive>() == null)
+                {
+                    hero.CanAirdash = ownerCouldAirdash;
+                }
                 ownerAirdashRecorded = false;
             }
             if (ownedDiveAudio != null)

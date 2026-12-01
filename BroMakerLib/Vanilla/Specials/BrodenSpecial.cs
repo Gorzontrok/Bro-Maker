@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BroMakerLib.Abilities;
 using BroMakerLib.Attributes;
+using BroMakerLib.Vanilla.Passives;
 using HarmonyLib;
 using Newtonsoft.Json;
 using Rogueforce;
@@ -267,7 +268,8 @@ namespace BroMakerLib.Vanilla.Specials
         {
             if (dashTime > 0f)
             {
-                if (owner is Broden && teleportingRef((Broden)owner))
+                BrodenPassive teleport = hero.GetPassive<BrodenPassive>();
+                if ((teleport != null && teleport.Teleporting) || (owner is Broden && teleportingRef((Broden)owner)))
                 {
                     return base.HandleChangeFrame();
                 }

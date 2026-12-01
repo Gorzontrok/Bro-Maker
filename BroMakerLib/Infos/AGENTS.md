@@ -7,6 +7,7 @@
   "name": "My Bro",
   "CharacterPreset": "Rambro",
   "parameters": { "Sprite": "bro.png", "Avatar": "avatar.png" },
+  "passives": [ { "preset": "Brocketeer" } ],
   "beforeAwake": { "fieldName": "value" },
   "afterAwake":  { "fieldName": "value" },
   "beforeStart": { "fieldName": "value" },

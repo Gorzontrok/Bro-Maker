@@ -137,6 +137,13 @@
         <Compile Include="Abilities\PassiveAbility.cs"/>
         <Compile Include="Abilities\GrenadeConfig.cs"/>
         <Compile Include="Abilities\OwnerSpeedState.cs"/>
+        <Compile Include="Vanilla\Passives\TheBrocketeerPassive.cs"/>
+        <Compile Include="Vanilla\Passives\SnakeBroskinPassive.cs"/>
+        <Compile Include="Vanilla\Passives\BrondleFlyPassive.cs"/>
+        <Compile Include="Vanilla\Passives\BrodenPassive.cs"/>
+        <Compile Include="Vanilla\Passives\AirdashPassive.cs"/>
+        <Compile Include="Vanilla\Passives\NebroPassive.cs"/>
+        <Compile Include="Vanilla\Passives\BroLeePassive.cs"/>
         <Compile Include="Attributes\SpecialPresetAttribute.cs"/>
         <Compile Include="Attributes\MeleePresetAttribute.cs"/>
         <Compile Include="Attributes\PassivePresetAttribute.cs"/>

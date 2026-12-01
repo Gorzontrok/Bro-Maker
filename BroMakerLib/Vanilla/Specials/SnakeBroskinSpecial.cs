@@ -1,6 +1,7 @@
 using BroMakerLib.Abilities;
 using BroMakerLib.Attributes;
 using BroMakerLib.CustomObjects;
+using BroMakerLib.Vanilla.Passives;
 using HarmonyLib;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -233,7 +234,12 @@ namespace BroMakerLib.Vanilla.Specials
 
         private void CloseGlider()
         {
-            if (owner is SnakeBroskin && gliderActiveRef((SnakeBroskin)owner))
+            SnakeBroskinPassive glider = hero.GetPassive<SnakeBroskinPassive>();
+            if (glider != null)
+            {
+                glider.DeactivateGlider();
+            }
+            else if (owner is SnakeBroskin && gliderActiveRef((SnakeBroskin)owner))
             {
                 owner.CallMethod("DeactivateGlider");
             }

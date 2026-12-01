@@ -174,6 +174,9 @@ namespace BroMakerLib.CustomObjects
         void FireFlashAvatar();
         void StopAirDashing();
         void CreateJetpackFlames(Vector3 currentJetpackDirection);
+        void SetAirdashAvailable();
+        bool CanAirDash(DirectionEnum direction);
+        void Airdash(bool highFived);
         void StopHanging();
         void StartHanging();
 

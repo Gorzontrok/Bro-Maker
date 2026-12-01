@@ -3,6 +3,9 @@ namespace BroMakerLib.Abilities
     /// <summary>Base class for passive abilities, hook-driven behaviors with no dedicated button.</summary>
     public abstract class PassiveAbility : AbilityBase
     {
+        /// <summary>Vanilla bro whose prefab a `CacheSoundsFromPrefab` override loads this passive's sounds and other prefab values from.</summary>
+        protected virtual HeroType SourceBroType => HeroType.Rambro;
+
         /// <summary>True when the owner's base class already provides this passive's behavior; redundant passives are discarded without being attached.</summary>
         public bool IsRedundant { get; private set; }
 

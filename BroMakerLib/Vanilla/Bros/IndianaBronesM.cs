@@ -319,6 +319,9 @@ namespace BroMakerLib.Vanilla.Bros
         void IAbilityOwner.FireFlashAvatar() => FireFlashAvatar();
         void IAbilityOwner.StopAirDashing() => StopAirDashing();
         void IAbilityOwner.CreateJetpackFlames(Vector3 currentJetpackDirection) => CreateJetpackFlames(currentJetpackDirection);
+        void IAbilityOwner.SetAirdashAvailable() => SetAirdashAvailable();
+        bool IAbilityOwner.CanAirDash(DirectionEnum direction) => CanAirDash(direction);
+        void IAbilityOwner.Airdash(bool highFived) => Airdash(highFived);
         void IAbilityOwner.StopHanging() => StopHanging();
         void IAbilityOwner.StartHanging() => StartHanging();
 
