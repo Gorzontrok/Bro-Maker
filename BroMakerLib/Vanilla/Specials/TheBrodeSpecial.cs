@@ -113,10 +113,9 @@ namespace BroMakerLib.Vanilla.Specials
                 {
                     hero.UsingSpecial = true;
                     owner.frame = 0;
-                    // The Brode's prefab lets him turn during his special, so no host locks the facing to the press.
-                    hero.PressSpecialFacingDirection = 0;
                 }
                 Sound.GetInstance().PlaySoundEffectAt(specialAttackSounds, specialSoundVolume, owner.transform.position, 1f, true, false, false, 0f);
+                hero.PressSpecialFacingDirection = (int)owner.transform.localScale.x;
             }
             else
             {

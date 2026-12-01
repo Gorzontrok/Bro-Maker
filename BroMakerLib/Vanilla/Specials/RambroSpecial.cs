@@ -6,6 +6,8 @@ namespace BroMakerLib.Vanilla.Specials
     [SpecialPreset("Rambro")]
     public class RambroSpecial : GrenadeThrowSpecial
     {
+        protected override HeroType SourceBroType => HeroType.Rambro;
+
         public RambroSpecial()
         {
             grenade.name = "Grenade";

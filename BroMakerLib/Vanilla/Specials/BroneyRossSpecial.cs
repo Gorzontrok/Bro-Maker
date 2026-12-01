@@ -41,12 +41,6 @@ namespace BroMakerLib.Vanilla.Specials
             grenade.Initialize(owner);
         }
 
-        public override void PressSpecial()
-        {
-            base.PressSpecial();
-            hero.PressSpecialFacingDirection = 0;
-        }
-
         public override void AnimateSpecial()
         {
             hero.SetSpriteOffset(0f, 0f);

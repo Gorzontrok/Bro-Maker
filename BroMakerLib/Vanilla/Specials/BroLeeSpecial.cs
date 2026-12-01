@@ -368,8 +368,7 @@ namespace BroMakerLib.Vanilla.Specials
                 {
                     hero.UsingSpecial = true;
                     owner.frame = 0;
-                    // Bro Lee's prefab lets him turn during his special, so no host locks the facing to the press.
-                    hero.PressSpecialFacingDirection = 0;
+                    hero.PressSpecialFacingDirection = (int)owner.transform.localScale.x;
                 }
                 specialHitsLeft = maxHits;
                 owner.SpecialAmmo--;

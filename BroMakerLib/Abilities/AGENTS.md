@@ -33,5 +33,6 @@
 
 ## Special state
 
-- `SpecialStatePatches` routes the `usingSpecial` reads and writes of each `TestVanDammeAnim` and `BroBase` method in its `targets` table through `SpecialAbility`, so that code sees an attached special's state as well as the bro's own; an unlisted method sees and sets only the bro's own. A newly found such method that reads or writes `usingSpecial` needs its own `targets` entry, with its counts of reads, stores and copies into `wasUsingSpecial`.
+- `SpecialStatePatches` routes the `usingSpecial` reads and writes of each `TestVanDammeAnim` and `BroBase` method in its `targets` table through `SpecialAbility`, so that code sees an attached special's state as well as the bro's own. An unlisted method sees and sets only the bro's own. A newly found such method that reads or writes `usingSpecial` needs its own `targets` entry, with its counts of reads, stores and copies into `wasUsingSpecial`, and of reads of `turnAroundWhhileUsingSpecials`.
+- A preset that overrides `SourceBroType` writes `PressSpecialFacingDirection` where its source bro writes `pressSpecialFacingDirection`, with the same value and under the same conditions, and nowhere else.
 - Where a source bro running its own preset's special must count as using it in game code outside the `targets` table, patch that method in `SpecialStatePatches`, applied only when every target is found.

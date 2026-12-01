@@ -25,12 +25,13 @@ namespace BroMakerLib.Abilities
             {
                 FieldInfo usingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "usingSpecial");
                 FieldInfo wasUsingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "wasUsingSpecial");
+                FieldInfo turnAroundField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "turnAroundWhhileUsingSpecials");
                 SpecialAbility.specialStateUsingSpecialRef = AccessTools.FieldRefAccess<TestVanDammeAnim, bool>("usingSpecial");
                 stopBrocAttack = AccessTools.DeclaredMethod(typeof(BrocSnipes), "StopBrocAttack");
                 theBrodeTrail = AccessTools.DeclaredMethod(typeof(TheBrode), "CreateFaderTrailInstance");
-                if (usingSpecialField == null || wasUsingSpecialField == null)
+                if (usingSpecialField == null || wasUsingSpecialField == null || turnAroundField == null)
                 {
-                    failures.Add("TestVanDammeAnim.usingSpecial or wasUsingSpecial not found");
+                    failures.Add("TestVanDammeAnim.usingSpecial, wasUsingSpecial or turnAroundWhhileUsingSpecials not found");
                 }
                 if (stopBrocAttack == null)
                 {
@@ -41,23 +42,23 @@ namespace BroMakerLib.Abilities
                     failures.Add("TheBrode.CreateFaderTrailInstance not found");
                 }
 
-                // Type, method, then the expected `usingSpecial` loads and stores; copies are the loads into `wasUsingSpecial`, left alone.
+                // Type, method, the expected `usingSpecial` loads, stores and copies (loads into `wasUsingSpecial`, left alone), then `turnAroundWhhileUsingSpecials` loads.
                 object[][] targets =
                 {
-                    new object[] { typeof(TestVanDammeAnim), "CheckFacingDirection", 1, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "AnimateIdle", 2, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "AnimateRunning", 1, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "ChangeFrame", 3, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "SetActionStateToJumping", 1, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "LedgeGrapple", 1, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "ConstrainToWalls", 4, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "MustIgnoreHighFiveMeleePress", 1, 0, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "CheckInput", 1, 3, 1 },
-                    new object[] { typeof(TestVanDammeAnim), "ClearFireInput", 0, 1, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "CoverInAcidRPC", 0, 1, 0 },
-                    new object[] { typeof(TestVanDammeAnim), "AnimatePockettedSpecial", 0, 1, 0 },
-                    new object[] { typeof(BroBase), "SetActionstateToIdle", 1, 0, 0 },
-                    new object[] { typeof(BroBase), "AnimatePockettedSpecial", 0, 1, 0 }
+                    new object[] { typeof(TestVanDammeAnim), "CheckFacingDirection", 1, 0, 0, 1 },
+                    new object[] { typeof(TestVanDammeAnim), "AnimateIdle", 2, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "AnimateRunning", 1, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "ChangeFrame", 3, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "SetActionStateToJumping", 1, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "LedgeGrapple", 1, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "ConstrainToWalls", 4, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "MustIgnoreHighFiveMeleePress", 1, 0, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "CheckInput", 1, 3, 1, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "ClearFireInput", 0, 1, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "CoverInAcidRPC", 0, 1, 0, 0 },
+                    new object[] { typeof(TestVanDammeAnim), "AnimatePockettedSpecial", 0, 1, 0, 0 },
+                    new object[] { typeof(BroBase), "SetActionstateToIdle", 1, 0, 0, 0 },
+                    new object[] { typeof(BroBase), "AnimatePockettedSpecial", 0, 1, 0, 0 }
                 };
 
                 List<MethodBase> methods = new List<MethodBase>();
@@ -66,7 +67,7 @@ namespace BroMakerLib.Abilities
                     Type type = (Type)target[0];
                     string name = (string)target[1];
                     string key = type.Name + "." + name;
-                    SpecialAbility.specialStateExpectedCounts[key] = new[] { (int)target[2], (int)target[3], (int)target[4] };
+                    SpecialAbility.specialStateExpectedCounts[key] = new[] { (int)target[2], (int)target[3], (int)target[4], (int)target[5] };
                     MethodBase method = AccessTools.DeclaredMethod(type, name);
                     if (method == null)
                     {
@@ -127,10 +128,12 @@ namespace BroMakerLib.Abilities
 
             FieldInfo usingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "usingSpecial");
             FieldInfo wasUsingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "wasUsingSpecial");
+            FieldInfo turnAroundField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "turnAroundWhhileUsingSpecials");
             Func<int, bool> isCopy = index => codes[index].LoadsField(usingSpecialField) && index + 1 < codes.Count && codes[index + 1].StoresField(wasUsingSpecialField);
             int reads = 0;
             int stores = 0;
             int copies = 0;
+            int turnAroundReads = 0;
             for (int i = 0; i < codes.Count; i++)
             {
                 if (isCopy(i))
@@ -145,10 +148,15 @@ namespace BroMakerLib.Abilities
                 {
                     stores++;
                 }
+                else if (codes[i].LoadsField(turnAroundField))
+                {
+                    turnAroundReads++;
+                }
             }
-            if (reads != expected[0] || stores != expected[1] || copies != expected[2])
+            if (reads != expected[0] || stores != expected[1] || copies != expected[2] || turnAroundReads != expected[3])
             {
-                string mismatch = $"{key}: expected {expected[0]} reads, {expected[1]} stores and {expected[2]} copies of usingSpecial, found {reads}, {stores} and {copies}";
+                string mismatch =
+                    $"{key}: expected {expected[0]} reads, {expected[1]} stores and {expected[2]} copies of usingSpecial and {expected[3]} reads of turnAroundWhhileUsingSpecials, found {reads}, {stores}, {copies} and {turnAroundReads}";
                 SpecialAbility.specialStateFailures.Add(mismatch);
                 if (SpecialAbility.SpecialStateActive)
                 {
@@ -162,11 +170,13 @@ namespace BroMakerLib.Abilities
 
             MethodInfo readMethod = AccessTools.Method(typeof(SpecialAbility), nameof(SpecialAbility.ReadUsingSpecial));
             MethodInfo storeMethod = AccessTools.Method(typeof(SpecialAbility), nameof(SpecialAbility.StoreUsingSpecial));
-            List<CodeInstruction> result = new List<CodeInstruction>(codes.Count + (reads * 2));
+            MethodInfo turnAroundMethod = AccessTools.Method(typeof(SpecialAbility), nameof(SpecialAbility.ReadTurnAroundWhileUsingSpecials));
+            List<CodeInstruction> result = new List<CodeInstruction>(codes.Count + ((reads + turnAroundReads) * 2));
             for (int i = 0; i < codes.Count; i++)
             {
                 CodeInstruction code = codes[i];
-                if (!isCopy(i) && code.LoadsField(usingSpecialField))
+                bool turnAroundRead = code.LoadsField(turnAroundField);
+                if (turnAroundRead || (!isCopy(i) && code.LoadsField(usingSpecialField)))
                 {
                     // The unit stays on the stack for the read helper.
                     CodeInstruction dup = new CodeInstruction(OpCodes.Dup);
@@ -174,7 +184,7 @@ namespace BroMakerLib.Abilities
                     dup.MoveBlocksFrom(code);
                     result.Add(dup);
                     result.Add(code);
-                    result.Add(new CodeInstruction(OpCodes.Call, readMethod));
+                    result.Add(new CodeInstruction(OpCodes.Call, turnAroundRead ? turnAroundMethod : readMethod));
                 }
                 else if (code.StoresField(usingSpecialField))
                 {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BroMakerLib.CustomObjects;
+using BroMakerLib.Infos;
 using HarmonyLib;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -9,7 +10,10 @@ namespace BroMakerLib.Abilities
     /// <summary>Base class for special abilities, whose public fields form the JSON parameter schema.</summary>
     public abstract class SpecialAbility : AbilityBase
     {
-        /// <summary>Vanilla bro to source special sounds from.</summary>
+        /// <summary>
+        /// Vanilla bro to source special sounds from. An override also makes that bro's `turnAroundWhhileUsingSpecials` decide whether the owner can turn while the special runs,
+        /// in place of the owner's own, unless the bro's JSON sets that field.
+        /// </summary>
         protected virtual HeroType SourceBroType => HeroType.Rambro;
 
         /// <summary>
@@ -51,12 +55,26 @@ namespace BroMakerLib.Abilities
         [JsonIgnore] private bool throwSoundsOverridden;
         [JsonIgnore] private int stepEndFrame = -1;
         [JsonIgnore] private int replayedThroughFrame = -1;
+        [JsonIgnore] private bool? sourceTurnAroundWhileUsingSpecials;
 
         /// <summary>Called once when the bro spawns. Also calls `CacheSoundsFromPrefab`.</summary>
         public override void Initialize(BroBase owner)
         {
             base.Initialize(owner);
             CacheSoundsFromPrefab();
+            sourceTurnAroundWhileUsingSpecials = null;
+            CustomBroInfo info = (owner as ICustomHero)?.Info;
+            string turnAroundKey = nameof(TestVanDammeAnim.turnAroundWhhileUsingSpecials);
+            bool authorSetsTurnAround = info != null && (info.beforeAwake.ContainsKey(turnAroundKey) || info.afterAwake.ContainsKey(turnAroundKey) ||
+                                                         info.beforeStart.ContainsKey(turnAroundKey) || info.afterStart.ContainsKey(turnAroundKey));
+            if (!authorSetsTurnAround && AccessTools.Property(GetType(), nameof(SourceBroType)).DeclaringType != typeof(SpecialAbility))
+            {
+                TestVanDammeAnim sourceBro = HeroController.GetHeroPrefab(SourceBroType);
+                if (sourceBro != null)
+                {
+                    sourceTurnAroundWhileUsingSpecials = sourceBro.turnAroundWhhileUsingSpecials;
+                }
+            }
         }
 
         /// <summary>
@@ -264,6 +282,20 @@ namespace BroMakerLib.Abilities
             }
             IAbilityOwner owner = unit as IAbilityOwner;
             return owner != null && owner.UsingSpecial;
+        }
+
+        internal static bool ReadTurnAroundWhileUsingSpecials(TestVanDammeAnim unit, bool hostTurnAround)
+        {
+            if (!SpecialStateActive)
+            {
+                return hostTurnAround;
+            }
+            IAbilityOwner owner = unit as IAbilityOwner;
+            if (owner == null || owner.SpecialAbility == null || !owner.UsingSpecial)
+            {
+                return hostTurnAround;
+            }
+            return owner.SpecialAbility.sourceTurnAroundWhileUsingSpecials ?? hostTurnAround;
         }
 
         internal static void StoreUsingSpecial(TestVanDammeAnim unit, bool value)
