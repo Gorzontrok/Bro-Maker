@@ -50,6 +50,8 @@ namespace BroMakerLib.CustomObjects
         int GunSpritePixelHeight { get; }
         Material DefaultMaterial { get; set; }
         bool Ducking { get; }
+
+        /// <summary>The bro's `t`, its delta time for the current frame.</summary>
         float DeltaTime { get; set; }
 
         /// <summary>The bro's `lastT`, its delta time from before the current frame's.</summary>
@@ -72,7 +74,10 @@ namespace BroMakerLib.CustomObjects
         float CeilingHeight { get; set; }
         LayerMask FragileLayer { get; }
         float DeathTime { get; set; }
+
+        /// <summary>The bro's `deathType`.</summary>
         DeathType CurrentDeathType { get; set; }
+
         bool HighFive { get; }
         Mook NearbyMook { get; set; }
         bool HasPlayedMissSound { get; set; }
@@ -130,9 +135,15 @@ namespace BroMakerLib.CustomObjects
         float LastJumpTime { get; set; }
         float LastButtonJumpTime { get; set; }
         float HighFiveBoostTime { get; set; }
+
+        /// <summary>The bro's `highFiveBoost`.</summary>
         bool HighFiveBoostActive { set; }
+
         float AvatarGunFireTime { get; set; }
+
+        /// <summary>The bro's `_specialAmmo`, the field behind `SpecialAmmo`, written without its ownership check or network sync.</summary>
         int SpecialAmmoField { get; set; }
+
         BroBase.MeleeType CurrentMeleeType { get; set; }
         float OriginalMaxFallSpeed { get; }
         float FireCounter { get; set; }

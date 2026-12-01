@@ -202,7 +202,9 @@ namespace BroMakerLib.Abilities
                         }
                         catch (Exception ex)
                         {
-                            BMLogger.Log($"Skipping the built-in check of passive preset '{name}' against '{presetName}': {ex.GetBaseException().Message}");
+                            BMLogger.Warning(
+                                $"Couldn't check whether passive preset '{name}' is built into the bro's characterPreset, so '{presetName}' wasn't checked for conflicts with it",
+                                ex);
                         }
                     }
                     if (nativeConflict != null)
