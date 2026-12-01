@@ -173,6 +173,7 @@ namespace BroMakerLib.Vanilla.Bros
         int IAbilityOwner.SpritePixelHeight => spritePixelHeight;
         int IAbilityOwner.GunSpritePixelWidth => gunSpritePixelWidth;
         int IAbilityOwner.GunSpritePixelHeight => gunSpritePixelHeight;
+        Material IAbilityOwner.DefaultMaterial { get => defaultMaterial; set => defaultMaterial = value; }
         bool IAbilityOwner.Ducking => ducking;
         float IAbilityOwner.DeltaTime { get => t; set => t = value; }
         float IAbilityOwner.LastDeltaTime { set => lastT = value; }
@@ -299,6 +300,7 @@ namespace BroMakerLib.Vanilla.Bros
         void IAbilityOwner.UseFire() => UseFire();
         void IAbilityOwner.FireFlashAvatar() => FireFlashAvatar();
         void IAbilityOwner.StopAirDashing() => StopAirDashing();
+        void IAbilityOwner.CreateJetpackFlames(Vector3 currentJetpackDirection) => CreateJetpackFlames(currentJetpackDirection);
         void IAbilityOwner.StopHanging() => StopHanging();
         void IAbilityOwner.StartHanging() => StartHanging();
 

@@ -107,6 +107,7 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="Abilities\SpecialAbility.cs"/>
+        <Compile Include="Abilities\AbilityPatches.cs"/>
         <Compile Include="Abilities\SpecialStatePatches.cs"/>
         <Compile Include="Vanilla\Specials\GrenadeThrowSpecial.cs"/>
         <Compile Include="Vanilla\Specials\RambroSpecial.cs"/>
@@ -119,8 +120,17 @@
         <Compile Include="Vanilla\Specials\BaBroracusSpecial.cs"/>
         <Compile Include="Vanilla\Specials\DirtyHarrySpecial.cs"/>
         <Compile Include="Vanilla\Specials\TankBroSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\BladeSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\BrocSnipesSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\BrodenSpecial.cs"/>
         <Compile Include="Vanilla\Specials\BroneyRossSpecial.cs"/>
         <Compile Include="Vanilla\Specials\ColJamesBrodockSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\TheBrofessionalSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\BroLeeSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\BrondleFlySpecial.cs"/>
+        <Compile Include="Vanilla\Specials\SnakeBroskinSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\TheBrocketeerSpecial.cs"/>
+        <Compile Include="Vanilla\Specials\TheBrodeSpecial.cs"/>
         <Compile Include="Abilities\MeleeAbility.cs"/>
         <Compile Include="Abilities\AbilityBase.cs"/>
         <Compile Include="Abilities\AbilityFactory.cs"/>

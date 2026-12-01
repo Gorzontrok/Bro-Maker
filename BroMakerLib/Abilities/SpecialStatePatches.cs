@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using BroMakerLib.CustomObjects;
 using BroMakerLib.Loggers;
+using BroMakerLib.Vanilla.Specials;
 using HarmonyLib;
 
 namespace BroMakerLib.Abilities
@@ -15,14 +17,28 @@ namespace BroMakerLib.Abilities
             List<string> failures = SpecialAbility.specialStateFailures;
             List<KeyValuePair<MethodBase, MethodInfo>> patched = new List<KeyValuePair<MethodBase, MethodInfo>>();
             MethodInfo transpiler = AccessTools.Method(typeof(SpecialStatePatches), nameof(Transpiler));
+            MethodInfo stopBrocAttackPostfix = AccessTools.Method(typeof(SpecialStatePatches), nameof(StopBrocAttackPostfix));
+            MethodBase stopBrocAttack = null;
+            MethodInfo theBrodeTrailPrefix = AccessTools.Method(typeof(SpecialStatePatches), nameof(TheBrodeTrailPrefix));
+            MethodBase theBrodeTrail = null;
             try
             {
                 FieldInfo usingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "usingSpecial");
                 FieldInfo wasUsingSpecialField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "wasUsingSpecial");
                 SpecialAbility.specialStateUsingSpecialRef = AccessTools.FieldRefAccess<TestVanDammeAnim, bool>("usingSpecial");
+                stopBrocAttack = AccessTools.DeclaredMethod(typeof(BrocSnipes), "StopBrocAttack");
+                theBrodeTrail = AccessTools.DeclaredMethod(typeof(TheBrode), "CreateFaderTrailInstance");
                 if (usingSpecialField == null || wasUsingSpecialField == null)
                 {
                     failures.Add("TestVanDammeAnim.usingSpecial or wasUsingSpecial not found");
+                }
+                if (stopBrocAttack == null)
+                {
+                    failures.Add("BrocSnipes.StopBrocAttack not found");
+                }
+                if (theBrodeTrail == null)
+                {
+                    failures.Add("TheBrode.CreateFaderTrailInstance not found");
                 }
 
                 // Type, method, then the expected `usingSpecial` loads and stores; copies are the loads into `wasUsingSpecial`, left alone.
@@ -63,6 +79,13 @@ namespace BroMakerLib.Abilities
                 {
                     patched.Add(new KeyValuePair<MethodBase, MethodInfo>(methods[i], transpiler));
                     harmony.Patch(methods[i], transpiler: new HarmonyMethod(transpiler));
+                }
+                if (failures.Count == 0)
+                {
+                    patched.Add(new KeyValuePair<MethodBase, MethodInfo>(stopBrocAttack, stopBrocAttackPostfix));
+                    harmony.Patch(stopBrocAttack, postfix: new HarmonyMethod(stopBrocAttackPostfix));
+                    patched.Add(new KeyValuePair<MethodBase, MethodInfo>(theBrodeTrail, theBrodeTrailPrefix));
+                    harmony.Patch(theBrodeTrail, prefix: new HarmonyMethod(theBrodeTrailPrefix));
                 }
             }
             catch (Exception ex)
@@ -165,6 +188,34 @@ namespace BroMakerLib.Abilities
                 }
             }
             return result;
+        }
+
+        // A directional attack ends Broc Snipes' and The Brode's own special, so their own presets end there too.
+        private static void StopBrocAttackPostfix(BrocSnipes __instance)
+        {
+            IAbilityOwner owner = __instance as IAbilityOwner;
+            if (owner == null || !owner.UsingSpecial)
+            {
+                return;
+            }
+            SpecialAbility special = owner.SpecialAbility;
+            bool ownPreset = __instance is TheBrode ? special is TheBrodeSpecial : !(__instance is BroLee) && special is BrocSnipesSpecial;
+            if (ownPreset)
+            {
+                owner.UsingSpecial = false;
+            }
+        }
+
+        // The Brode's own attacks make after-images during his own preset's special, as during his own special.
+        private static bool TheBrodeTrailPrefix(TheBrode __instance)
+        {
+            IAbilityOwner owner = __instance as IAbilityOwner;
+            if (owner == null || owner.HostUsingSpecial || !owner.UsingSpecial || !(owner.SpecialAbility is TheBrodeSpecial))
+            {
+                return true;
+            }
+            owner.CreateFaderTrailInstance();
+            return false;
         }
     }
 }

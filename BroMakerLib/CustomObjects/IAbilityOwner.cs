@@ -48,6 +48,7 @@ namespace BroMakerLib.CustomObjects
         int SpritePixelHeight { get; }
         int GunSpritePixelWidth { get; }
         int GunSpritePixelHeight { get; }
+        Material DefaultMaterial { get; set; }
         bool Ducking { get; }
         float DeltaTime { get; set; }
 
@@ -77,9 +78,8 @@ namespace BroMakerLib.CustomObjects
         bool HasPlayedMissSound { get; set; }
 
         /// <summary>
-        /// True while the attached special ability's special runs. The game's shared animation, movement, input and state code treats it as the bro's special, and ends it wherever
-        /// that code ends the bro's special. The bro's own code neither sees nor changes it, with one exception: Seth Brondle can't hang from a ceiling during it. When BroMaker
-        /// couldn't adjust the game's special handling, it is the bro's own `usingSpecial`.
+        /// True while the attached special ability's special runs, which the game's shared animation, movement, input and state code treats as the bro's own special and ends
+        /// wherever it ends the bro's own.
         /// </summary>
         bool UsingSpecial { get; set; }
 
@@ -162,6 +162,7 @@ namespace BroMakerLib.CustomObjects
         void UseFire();
         void FireFlashAvatar();
         void StopAirDashing();
+        void CreateJetpackFlames(Vector3 currentJetpackDirection);
         void StopHanging();
         void StartHanging();
 

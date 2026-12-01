@@ -20,6 +20,10 @@
 - Overrides resolve by field name through Traverse, so `[JsonIgnore]` doesn't stop JSON setting a field. A nested object on a struct field stays whole; any other nested object flattens to `parent.child` paths. A prefab-name string for a whole `GrenadeConfig` field fails.
 - Passives, in order: dropped if `IsRedundant` after `Initialize`; dropped if a second of the same concrete type; dropped if it conflicts either way with a preset the owner has natively (that preset's `IsOwnerRedundant(owner)` on a fresh, uninitialized instance); then checked both ways against those already accepted, the earlier-listed winning. `allowConflict: true` bypasses both conflict checks. A passive these checks drop gets `Cleanup`; one whose construction, overrides or `Initialize` throws is left out with an Error and no `Cleanup`.
 
+## Patches
+
+- The Harmony patch classes in `AbilityPatches` let an ability work on a bro other than its source bro where vanilla keys on the source bro's class. Add the patch for each new such check there.
+
 ## Melee abilities
 
 - Holding jump re-applies `jumpForce` while `jumpTime > 0`, and `jumpTime` freezes during a melee. A melee ending with `jumpTime` positive and jump held gets a fresh jump impulse; one that never reaches the cancel leaves `doingMelee` set and kills the hold-boost for good.
@@ -30,3 +34,4 @@
 ## Special state
 
 - `SpecialStatePatches` routes the `usingSpecial` reads and writes of each `TestVanDammeAnim` and `BroBase` method in its `targets` table through `SpecialAbility`, so that code sees an attached special's state as well as the bro's own; an unlisted method sees and sets only the bro's own. A newly found such method that reads or writes `usingSpecial` needs its own `targets` entry, with its counts of reads, stores and copies into `wasUsingSpecial`.
+- Where a source bro running its own preset's special must count as using it in game code outside the `targets` table, patch that method in `SpecialStatePatches`, applied only when every target is found.
