@@ -56,6 +56,12 @@ namespace BroMakerLib.Abilities
         [JsonIgnore] private int stepEndFrame = -1;
         [JsonIgnore] private int replayedThroughFrame = -1;
         [JsonIgnore] private bool? sourceTurnAroundWhileUsingSpecials;
+        [JsonIgnore] private int gunCountdownFrame;
+        [JsonIgnore] private int gunCountdownRow;
+        [JsonIgnore] private float gunCountdownCounter;
+        [JsonIgnore] private bool gunCountdownStepped;
+        [JsonIgnore] private Vector2 heldGunPixel;
+        [JsonIgnore] private int ownerGunFrame;
 
         /// <summary>Called once when the bro spawns. Also calls `CacheSoundsFromPrefab`.</summary>
         public override void Initialize(BroBase owner)
@@ -126,6 +132,80 @@ namespace BroMakerLib.Abilities
             else
             {
                 Sound.GetInstance().PlaySoundEffectAt(throwSounds, volume, owner.transform.position, 1f + owner.pitchShiftAmount, true, false, false, 0f);
+            }
+        }
+
+        /// <summary>
+        /// Counts the gun sprite down from `frame` to 0 on `row` at the pace of the game's own gun recoil until the owner's `gunFrame` rises or `EndGunCountdown` is called,
+        /// holding the gun cell shown at the call until its first step while the special's state is off. Call it in place of writing the owner's `gunFrame` on a bro not of the
+        /// special's source bro's class, with the state off after drawing any start cell of the special's own.
+        /// </summary>
+        protected void StartGunCountdown(int frame, int row)
+        {
+            gunCountdownFrame = frame;
+            gunCountdownRow = row;
+            gunCountdownStepped = false;
+            heldGunPixel = owner.gunSprite.lowerLeftPixel;
+            ownerGunFrame = hero.GunFrame;
+        }
+
+        /// <summary>Ends the countdown `StartGunCountdown` started, leaving the gun sprite as last drawn.</summary>
+        protected void EndGunCountdown()
+        {
+            gunCountdownFrame = 0;
+        }
+
+        /// <summary>
+        /// Records the gun cell shown before the owner's gun code for the countdown `StartGunCountdown` started. An override in a special that calls `StartGunCountdown` calls
+        /// `base.HandleRunGun()` and returns true while its countdown runs.
+        /// </summary>
+        public override bool HandleRunGun()
+        {
+            // With the special's state off, the owner's own animation can have drawn its rest gun cell over the held one.
+            if (gunCountdownFrame > 0 && hero.UsingSpecial)
+            {
+                heldGunPixel = owner.gunSprite.lowerLeftPixel;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Steps and draws the countdown `StartGunCountdown` started. An override in a special that calls `StartGunCountdown` calls `base.HandleAfterRunGun()` after any gun draw
+        /// of its own.
+        /// </summary>
+        public override void HandleAfterRunGun()
+        {
+            if (gunCountdownFrame <= 0)
+            {
+                return;
+            }
+            // The owner's own gun frame can still be counting down from a shot fired before the start.
+            if (hero.GunFrame > ownerGunFrame)
+            {
+                gunCountdownFrame = 0;
+                return;
+            }
+            ownerGunFrame = hero.GunFrame;
+            bool steppedNow = false;
+            if (!hero.WallDrag)
+            {
+                gunCountdownCounter += hero.DeltaTime;
+                if (gunCountdownCounter > 0.0334f)
+                {
+                    gunCountdownCounter -= 0.0334f;
+                    gunCountdownFrame--;
+                    gunCountdownStepped = true;
+                    steppedNow = true;
+                }
+            }
+            // With the special's state on, its own animation draws the gun between steps.
+            if (steppedNow || (gunCountdownStepped && !hero.UsingSpecial))
+            {
+                hero.SetGunSprite(gunCountdownFrame, gunCountdownRow);
+            }
+            else
+            {
+                owner.gunSprite.SetLowerLeftPixel(heldGunPixel);
             }
         }
 

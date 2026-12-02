@@ -49,19 +49,29 @@ namespace BroMakerLib.Vanilla.Specials
                 hero.UsingSpecial = true;
                 owner.frame = 0;
                 ResetTriggerFrames();
-                hero.GunFrame = pressGunFrame;
+                if (owner is ColJamesBrodock)
+                {
+                    hero.GunFrame = pressGunFrame;
+                }
+                else
+                {
+                    StartGunCountdown(pressGunFrame, throwGunRow);
+                }
                 hero.ChangeFrame();
                 hero.PressSpecialFacingDirection = (int)owner.transform.localScale.x;
             }
         }
 
-        /// <summary>Gun sprite frame set when the special is pressed, on the same press that starts the throw animation.</summary>
+        /// <summary>Gun sprite frame the recoil counts down from, starting on the same press that starts the throw animation.</summary>
         public int pressGunFrame = 4;
 
         /// <summary>Gun sprite column the throw animation counts down from, one column per frame.</summary>
         public int throwGunColumn = 5;
 
-        /// <summary>Gun sprite row used by the throw animation.</summary>
+        /// <summary>
+        /// Row of the bro's own gun sprite sheet the throw animation draws from on each step, and on a bro other than Colonel James Broddock the recoil's row too. Other art on
+        /// this row shows during the throw, so a bro with its own gun art needs a row laid out for it.
+        /// </summary>
         public int throwGunRow = 0;
 
         public ColJamesBrodockSpecial()
@@ -83,7 +93,14 @@ namespace BroMakerLib.Vanilla.Specials
             }
             if (owner.frame >= animationFrameCount - 1)
             {
-                hero.GunFrame = 0;
+                if (owner is ColJamesBrodock)
+                {
+                    hero.GunFrame = 0;
+                }
+                else
+                {
+                    EndGunCountdown();
+                }
                 owner.frame = 0;
                 hero.UsingSpecial = false;
             }
