@@ -67,7 +67,7 @@ namespace BroMakerLib.CustomObjects
         float StunTime { get; }
         int GunFrame { get; set; }
         LayerMask GroundLayer { get; }
-        bool WallDrag { get; }
+        bool WallDrag { get; set; }
         float JumpTime { set; }
         bool IsInQuicksand { get; }
         float HalfWidth { get; }
@@ -78,7 +78,7 @@ namespace BroMakerLib.CustomObjects
         /// <summary>The bro's `deathType`.</summary>
         DeathType CurrentDeathType { get; set; }
 
-        bool HighFive { get; }
+        bool HighFive { get; set; }
         Mook NearbyMook { get; set; }
         bool HasPlayedMissSound { get; set; }
 

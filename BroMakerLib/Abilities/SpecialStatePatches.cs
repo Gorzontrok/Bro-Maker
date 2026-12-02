@@ -18,7 +18,9 @@ namespace BroMakerLib.Abilities
             List<KeyValuePair<MethodBase, MethodInfo>> patched = new List<KeyValuePair<MethodBase, MethodInfo>>();
             MethodInfo transpiler = AccessTools.Method(typeof(SpecialStatePatches), nameof(Transpiler));
             MethodInfo stopBrocAttackPostfix = AccessTools.Method(typeof(SpecialStatePatches), nameof(StopBrocAttackPostfix));
+            MethodInfo shouldUnitAttachPrefix = AccessTools.Method(typeof(SpecialStatePatches), nameof(ShouldUnitAttachPrefix));
             MethodBase stopBrocAttack = null;
+            MethodBase shouldUnitAttach = null;
             MethodInfo theBrodeTrailPrefix = AccessTools.Method(typeof(SpecialStatePatches), nameof(TheBrodeTrailPrefix));
             MethodBase theBrodeTrail = null;
             try
@@ -28,14 +30,15 @@ namespace BroMakerLib.Abilities
                 FieldInfo turnAroundField = AccessTools.DeclaredField(typeof(TestVanDammeAnim), "turnAroundWhhileUsingSpecials");
                 SpecialAbility.specialStateUsingSpecialRef = AccessTools.FieldRefAccess<TestVanDammeAnim, bool>("usingSpecial");
                 stopBrocAttack = AccessTools.DeclaredMethod(typeof(BrocSnipes), "StopBrocAttack");
+                shouldUnitAttach = AccessTools.DeclaredMethod(typeof(ZipLine), "ShouldUnitAttach");
                 theBrodeTrail = AccessTools.DeclaredMethod(typeof(TheBrode), "CreateFaderTrailInstance");
                 if (usingSpecialField == null || wasUsingSpecialField == null || turnAroundField == null)
                 {
                     failures.Add("TestVanDammeAnim.usingSpecial, wasUsingSpecial or turnAroundWhhileUsingSpecials not found");
                 }
-                if (stopBrocAttack == null)
+                if (stopBrocAttack == null || shouldUnitAttach == null)
                 {
-                    failures.Add("BrocSnipes.StopBrocAttack not found");
+                    failures.Add("BrocSnipes.StopBrocAttack or ZipLine.ShouldUnitAttach not found");
                 }
                 if (theBrodeTrail == null)
                 {
@@ -85,6 +88,8 @@ namespace BroMakerLib.Abilities
                 {
                     patched.Add(new KeyValuePair<MethodBase, MethodInfo>(stopBrocAttack, stopBrocAttackPostfix));
                     harmony.Patch(stopBrocAttack, postfix: new HarmonyMethod(stopBrocAttackPostfix));
+                    patched.Add(new KeyValuePair<MethodBase, MethodInfo>(shouldUnitAttach, shouldUnitAttachPrefix));
+                    harmony.Patch(shouldUnitAttach, prefix: new HarmonyMethod(shouldUnitAttachPrefix));
                     patched.Add(new KeyValuePair<MethodBase, MethodInfo>(theBrodeTrail, theBrodeTrailPrefix));
                     harmony.Patch(theBrodeTrail, prefix: new HarmonyMethod(theBrodeTrailPrefix));
                 }
@@ -214,6 +219,18 @@ namespace BroMakerLib.Abilities
             {
                 owner.UsingSpecial = false;
             }
+        }
+
+        // No bro grabs a zipline during the `Bronan` special.
+        private static bool ShouldUnitAttachPrefix(Unit unit, ref bool __result)
+        {
+            IAbilityOwner owner = unit as IAbilityOwner;
+            if (owner != null && owner.SpecialAbility is BronanSpecial && owner.UsingSpecial)
+            {
+                __result = false;
+                return false;
+            }
+            return true;
         }
 
         // The Brode's own attacks make after-images during his own preset's special, as during his own special.

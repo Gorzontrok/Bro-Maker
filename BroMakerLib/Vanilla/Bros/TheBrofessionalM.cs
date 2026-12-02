@@ -203,12 +203,12 @@ namespace BroMakerLib.Vanilla.Bros
         Sound IAbilityOwner.Sound => sound;
         SoundHolderVoice IAbilityOwner.SoundHolderVoice => SoundHolderVoice;
         LayerMask IAbilityOwner.GroundLayer => groundLayer;
-        bool IAbilityOwner.WallDrag => wallDrag;
+        bool IAbilityOwner.WallDrag { get => wallDrag; set => WallDrag = value; }
         bool IAbilityOwner.IsInQuicksand => isInQuicksand;
         float IAbilityOwner.HalfWidth => halfWidth;
         float IAbilityOwner.CeilingHeight { get => ceilingHeight; set => ceilingHeight = value; }
         LayerMask IAbilityOwner.FragileLayer => fragileLayer;
-        bool IAbilityOwner.HighFive => highFive;
+        bool IAbilityOwner.HighFive { get => highFive; set => highFive = value; }
 
         float IAbilityOwner.FrameRate { get => frameRate; set => frameRate = value; }
         int IAbilityOwner.GunFrame { get => gunFrame; set => gunFrame = value; }
