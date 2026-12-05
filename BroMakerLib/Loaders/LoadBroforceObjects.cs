@@ -32,7 +32,7 @@ namespace BroMakerLib.Loaders
             { "EvilBigShortLife", "networkobjects:GrenadeEvilBig Short Life" }
         };
 
-        protected static readonly Dictionary<string, string> projectileVanilla = new Dictionary<string, string>
+        protected internal static readonly Dictionary<string, string> projectileVanilla = new Dictionary<string, string>
         {
             { "Default", "networkobjects:Bullet" },
             { "Bullet", "networkobjects:Bullet" },

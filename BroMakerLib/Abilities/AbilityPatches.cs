@@ -1,9 +1,79 @@
+using BroMakerLib.CustomObjects;
 using BroMakerLib.Vanilla.Specials;
 using HarmonyLib;
 using UnityEngine;
 
 namespace BroMakerLib.Abilities
 {
+    // Routes a returning boomerang to a firer hosting BroMaxSpecial, which vanilla's `firedBy as BroMax` cast never reaches.
+    [HarmonyPatch(typeof(Boomerang), "ReturnBoomerang")]
+    internal static class Boomerang_ReturnBoomerang_Patch
+    {
+        private static bool Prefix(Boomerang __instance)
+        {
+            if (__instance.firedBy == null)
+            {
+                return true;
+            }
+
+            IAbilityOwner customHero = __instance.firedBy as IAbilityOwner;
+            if (customHero == null || !(customHero.SpecialAbility is BroMaxSpecial broMaxSpecial))
+            {
+                return true;
+            }
+
+            broMaxSpecial.owner.SpecialAmmo++;
+            if (!customHero.UsingSpecial)
+            {
+                customHero.UsingSpecial = true;
+                broMaxSpecial.catchFrame = broMaxSpecial.catchAnimationFrameCount;
+                broMaxSpecial.grabbingBoomerang = true;
+                customHero.ChangeFrame();
+            }
+            Sound.GetInstance().PlaySoundEffectAt(__instance.soundHolder.powerUp, 0.7f, __instance.transform.position, 0.95f + (Random.value * 0.1f), true, false, false, 0f);
+            __instance.CallMethod("DeregisterProjectile");
+            Object.Destroy(__instance.gameObject);
+            return false;
+        }
+    }
+
+    // Routes a caught chakram to a firer hosting XebroSpecial, which vanilla's `firedBy as Xebro` cast never reaches.
+    [HarmonyPatch(typeof(Chakram), "RunChakramCatch")]
+    internal static class Chakram_RunChakramCatch_Patch
+    {
+        private static bool Prefix(Chakram __instance)
+        {
+            if (__instance.firedBy == null)
+            {
+                return true;
+            }
+
+            IAbilityOwner customHero = __instance.firedBy as IAbilityOwner;
+            if (customHero == null || !(customHero.SpecialAbility is XebroSpecial xebroSpecial))
+            {
+                return __instance.firedBy is Xebro;
+            }
+
+            TestVanDammeAnim hero = __instance.firedBy as TestVanDammeAnim;
+            float num = hero.X - __instance.X;
+            float num2 = hero.Y + 10f - __instance.Y;
+            if (Mathf.Abs(num) < 9f && Mathf.Abs(num2) < 14f)
+            {
+                if (xebroSpecial.meleeTypeOverridden)
+                {
+                    xebroSpecial.owner.meleeType = xebroSpecial.meleeTypeBeforeThrow;
+                    xebroSpecial.meleeTypeOverridden = false;
+                }
+                xebroSpecial.owner.SpecialAmmo++;
+                xebroSpecial.thrownChakram.Remove(__instance);
+                Sound.GetInstance().PlaySoundEffectAt(__instance.soundHolder.special3Sounds, 0.5f, __instance.transform.position, 1f, true, false, false, 0f);
+                Object.Destroy(__instance.gameObject);
+            }
+
+            return false;
+        }
+    }
+
     [HarmonyPatch(typeof(BoondockBro), "ReduceLives")]
     internal static class BoondockBro_ReduceLives_Patch
     {

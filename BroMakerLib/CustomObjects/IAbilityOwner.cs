@@ -132,6 +132,7 @@ namespace BroMakerLib.CustomObjects
         float AvatarAngryTime { get; set; }
         bool ControllingProjectile { get; set; }
         bool WallClimbing { get; }
+        float FrozenTime { get; }
         float LastJumpTime { get; set; }
         float LastButtonJumpTime { get; set; }
         float HighFiveBoostTime { get; set; }

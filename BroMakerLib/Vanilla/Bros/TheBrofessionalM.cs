@@ -276,6 +276,7 @@ namespace BroMakerLib.Vanilla.Bros
         float IAbilityOwner.AvatarAngryTime { get => avatarAngryTime; set => avatarAngryTime = value; }
         bool IAbilityOwner.ControllingProjectile { get => controllingProjectile; set => controllingProjectile = value; }
         bool IAbilityOwner.WallClimbing => wallClimbing;
+        float IAbilityOwner.FrozenTime => frozenTime;
         float IAbilityOwner.LastJumpTime { get => lastJumpTime; set => lastJumpTime = value; }
         float IAbilityOwner.LastButtonJumpTime { get => lastButtonJumpTime; set => lastButtonJumpTime = value; }
         float IAbilityOwner.HighFiveBoostTime { get => highFiveBoostTime; set => highFiveBoostTime = value; }
