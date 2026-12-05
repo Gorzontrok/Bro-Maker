@@ -10,6 +10,5 @@
     "RocketLib"
   ],
   "AssemblyName": "BroMakerLib.dll",
-  "EntryMethod": "BroMakerLib.Main.Load",
-  "Repository": "https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/Repository.json"
+  "EntryMethod": "BroMakerLib.Main.Load"
 }
