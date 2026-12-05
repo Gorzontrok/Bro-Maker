@@ -86,6 +86,8 @@ These rules cover every C# file in the repo. No comment, XML docs included, carr
 
 - Players install mods from Thunderstore through r2modman, which pulls in Unity Mod Manager as a dependency of every mod package: never point install instructions at a Nexus Mods UMM page or a manual UMM install.
 - `bt package` builds the Thunderstore zip.
+- Tag the release commit `vX.Y.Z` with the message `vX.Y.Z`, a blank line, then one line each: `RocketLib: <A.B.C>` and `BroforceMods-libs: <id>`, `<A.B.C>` being the version of the RocketLib it was built against and `<id>` being what `git log -1 --format=%H -- libs` prints in the BroforceMods checkout the build used.
+- Fast-forward `release` to each `Release vX.Y.Z` commit once it is on `main`, and push it and the tag wherever `main` is pushed; `release` moves no other way.
 - Mod READMEs and Thunderstore pages link the end-user setup guide: https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447
 
 ## Build

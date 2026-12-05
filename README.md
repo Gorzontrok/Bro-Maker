@@ -49,3 +49,5 @@ These are some of the custom bros published on Thunderstore. The [Bros category]
 ## Guide for Developers
 
 [Wiki](https://github.com/Gorzontrok/Bro-Maker/wiki)
+
+The `release` branch is always the version on Thunderstore and builds against RocketLib's `release` branch, so use those if you want to build against or patch the published versions. `main` can need a RocketLib that isn't released yet.
