@@ -635,6 +635,13 @@ namespace BroMakerLib
                 ICustomHero customHero = HeroController.players[LoadHero.playerNum].character as ICustomHero;
                 Material mat = customHero.CurrentFirstAvatar;
 
+                PlayerHUD hud = HeroController.players[LoadHero.playerNum].hud;
+                if (BSett.instance.disableCustomAvatarFlash && hud != null)
+                {
+                    // The HUD's only coroutine is the avatar flash, and one started for the previous bro would tint this bro's avatar
+                    hud.StopAllCoroutines();
+                }
+
                 if (mat != null)
                 {
                     sprite.GetComponent<Renderer>().material = mat;
@@ -752,22 +759,22 @@ namespace BroMakerLib
     }
 
     // Fix avatars flashing for custom bros, for some reason vanilla bros don't have flashing avatars, other than the boondock bros
-    [HarmonyPatch(typeof(HeroController), "FlashAvatar")]
-    internal static class HeroController_FlashAvatar_Patch
+    [HarmonyPatch(typeof(PlayerHUD), "FlashAvatar")]
+    internal static class PlayerHUD_FlashAvatar_Patch
     {
-        public static bool Prefix(ref int playerNum)
+        public static bool Prefix(int ___playerNum)
         {
             if (!Main.enabled || !BSett.instance.disableCustomAvatarFlash)
             {
                 return true;
             }
 
-            if (playerNum < 0 || playerNum >= HeroController.players.Length || HeroController.players[playerNum] == null)
+            if (___playerNum < 0 || ___playerNum >= HeroController.players.Length || HeroController.players[___playerNum] == null)
             {
                 return true;
             }
 
-            return !(HeroController.players[playerNum].character is ICustomHero);
+            return !(HeroController.players[___playerNum].character is ICustomHero);
         }
     }
 
