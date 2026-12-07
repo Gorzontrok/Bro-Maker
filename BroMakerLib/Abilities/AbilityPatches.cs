@@ -1,4 +1,5 @@
 using BroMakerLib.CustomObjects;
+using BroMakerLib.Vanilla.Melees;
 using BroMakerLib.Vanilla.Specials;
 using HarmonyLib;
 using UnityEngine;
@@ -70,6 +71,36 @@ namespace BroMakerLib.Abilities
                 Object.Destroy(__instance.gameObject);
             }
 
+            return false;
+        }
+    }
+
+    // Routes a returning sword to a non-BroveHeart firer hosting BroveHeartMelee, which vanilla's `firedBy as BroveHeart` cast never reaches.
+    [HarmonyPatch(typeof(BroveheartSword), "ReturnSword")]
+    internal static class BroveheartSword_ReturnSword_Patch
+    {
+        private static bool Prefix(BroveheartSword __instance)
+        {
+            if (__instance.firedBy == null || __instance.firedBy is BroveHeart)
+            {
+                return true;
+            }
+
+            IAbilityOwner customHero = __instance.firedBy as IAbilityOwner;
+            if (customHero == null || !(customHero.MeleeAbility is BroveHeartMelee broveHeartMelee))
+            {
+                return true;
+            }
+
+            broveHeartMelee.SetDisarmed(false);
+            if (customHero.DoingMelee)
+            {
+                broveHeartMelee.owner.frame = 0;
+                customHero.CancelMelee();
+            }
+            Sound.GetInstance().PlaySoundEffectAt(__instance.soundHolder.powerUp, 0.7f, __instance.transform.position, 0.95f + (Random.value * 0.1f), true, false, false, 0f);
+            __instance.CallMethod("DeregisterProjectile");
+            Object.Destroy(__instance.gameObject);
             return false;
         }
     }

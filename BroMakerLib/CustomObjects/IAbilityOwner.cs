@@ -152,6 +152,7 @@ namespace BroMakerLib.CustomObjects
         BroBase.MeleeType CurrentMeleeType { get; set; }
         float OriginalMaxFallSpeed { get; }
         float FireCounter { get; set; }
+        float JetPackFlameCounter { get; set; }
         #endregion
 
         #region Method Accessors
@@ -176,6 +177,7 @@ namespace BroMakerLib.CustomObjects
 
         void TriggerBroSpecialEvent();
         void CreateElectricShockPuff(float yOffset);
+        void CreateJetpackFlamesHorizontal(Vector3 currentJetpackDirection);
         void PlayAttackSound();
         void PlayAttackSound(float v);
         void UseFire();

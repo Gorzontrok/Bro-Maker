@@ -282,6 +282,7 @@ namespace BroMakerLib.Vanilla.Bros
         MeleeType IAbilityOwner.CurrentMeleeType { get => currentMeleeType; set => currentMeleeType = value; }
         float IAbilityOwner.OriginalMaxFallSpeed => originalMaxFallSpeed;
         float IAbilityOwner.FireCounter { get => fireCounter; set => fireCounter = value; }
+        float IAbilityOwner.JetPackFlameCounter { get => jetPackFlameCounter; set => jetPackFlameCounter = value; }
 
         void IAbilityOwner.SetSpriteOffset(float x, float y) => SetSpriteOffset(x, y);
         void IAbilityOwner.DeactivateGun() => DeactivateGun();
@@ -318,6 +319,7 @@ namespace BroMakerLib.Vanilla.Bros
 
         void IAbilityOwner.TriggerBroSpecialEvent() => TriggerBroSpecialEvent();
         void IAbilityOwner.CreateElectricShockPuff(float yOffset) => CreateElectricShockPuff(yOffset);
+        void IAbilityOwner.CreateJetpackFlamesHorizontal(Vector3 currentJetpackDirection) => CreateJetpackFlamesHorizontal(currentJetpackDirection);
         void IAbilityOwner.PlayAttackSound() => PlayAttackSound();
         void IAbilityOwner.PlayAttackSound(float v) => PlayAttackSound(v);
         void IAbilityOwner.UseFire() => UseFire();

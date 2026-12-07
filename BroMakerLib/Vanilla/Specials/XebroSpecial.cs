@@ -30,7 +30,7 @@ namespace BroMakerLib.Vanilla.Specials
         [JsonIgnore] internal BroBase.MeleeType meleeTypeBeforeThrow = BroBase.MeleeType.Punch;
         [JsonIgnore] internal bool meleeTypeOverridden;
         [JsonIgnore] private bool ownerIsXebro;
-        [JsonIgnore] private XebroSpecialDisableListener disableListener;
+        [JsonIgnore] private XebroDisableListener disableListener;
 
         public XebroSpecial()
         {
@@ -47,8 +47,9 @@ namespace BroMakerLib.Vanilla.Specials
             Xebro xebro = HeroController.GetHeroPrefab(SourceBroType) as Xebro;
             projectile.Initialize(owner, xebro != null ? xebro.chakramPrefab : null);
             RemoveDisableListener();
-            disableListener = owner.gameObject.AddComponent<XebroSpecialDisableListener>();
-            disableListener.special = this;
+            disableListener = owner.gameObject.AddComponent<XebroDisableListener>();
+            disableListener.owner = owner;
+            disableListener.onDisable = KillThrownChakrams;
             disableListener.ownerWasEnabled = this.owner.enabled;
         }
 
@@ -66,7 +67,7 @@ namespace BroMakerLib.Vanilla.Specials
                 return;
             }
             // Destroying the component sends it OnDisable, which must not kill the chakrams.
-            disableListener.special = null;
+            disableListener.onDisable = null;
             Object.Destroy(disableListener);
             disableListener = null;
         }
@@ -122,7 +123,7 @@ namespace BroMakerLib.Vanilla.Specials
             return base.HandleAttachToHeli();
         }
 
-        internal void KillThrownChakrams()
+        private void KillThrownChakrams()
         {
             for (int i = 0; i < thrownChakram.Count; i++)
             {
@@ -135,29 +136,30 @@ namespace BroMakerLib.Vanilla.Specials
         }
     }
 
-    /// <summary>Kills a `XebroSpecial`'s thrown chakrams when its owner's object or script is disabled.</summary>
-    internal class XebroSpecialDisableListener : MonoBehaviour
+    /// <summary>Runs `onDisable` when its owner's object or script is disabled.</summary>
+    internal class XebroDisableListener : MonoBehaviour
     {
-        internal XebroSpecial special;
+        internal Behaviour owner;
+        internal System.Action onDisable;
         internal bool ownerWasEnabled;
 
         private void LateUpdate()
         {
-            if (special == null || special.owner == null)
+            if (onDisable == null || owner == null)
             {
                 return;
             }
-            bool ownerEnabled = special.owner.enabled;
+            bool ownerEnabled = owner.enabled;
             if (ownerWasEnabled && !ownerEnabled)
             {
-                special.KillThrownChakrams();
+                onDisable();
             }
             ownerWasEnabled = ownerEnabled;
         }
 
         private void OnDisable()
         {
-            special?.KillThrownChakrams();
+            onDisable?.Invoke();
         }
     }
 }

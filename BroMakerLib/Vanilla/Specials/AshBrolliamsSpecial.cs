@@ -126,7 +126,7 @@ namespace BroMakerLib.Vanilla.Specials
         [JsonIgnore] private bool hitChainsawLastFrame;
         [JsonIgnore] private Material originalAvatar;
         public AudioClip[] effortSounds;
-        [JsonIgnore] private AudioSource chainsawAudio;
+        [JsonIgnore] internal AudioSource chainsawAudio;
         public AudioClip chainsawStart;
         public AudioClip chainsawSpin;
         public AudioClip chainsawWindDown;

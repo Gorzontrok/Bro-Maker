@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BroMakerLib.Abilities;
 using BroMakerLib.Attributes;
+using BroMakerLib.CustomObjects;
 using Newtonsoft.Json;
 using UnityEngine;
 using World.Generation.MapGenV4;
@@ -614,10 +615,36 @@ namespace BroMakerLib.Vanilla.Specials
             {
                 return;
             }
+            int weight = KillReportWeight(killData, owner, hero);
+            if (weight == 0)
+            {
+                return;
+            }
+            enemiesSlain += weight;
+            int num = enemiesSlain / Mathf.Max(1, enemiesSlainPerPowerValue);
+            if (num > owner.SpecialAmmo)
+            {
+                levelUpZapTime = 1f;
+                levelUpZapCounter = 0f;
+                hero.CreateElectricShockPuff(3f);
+                owner.SpecialAmmo = num;
+            }
+            if (owner.SpecialAmmo > maxSpecialAmmo)
+            {
+                owner.SpecialAmmo = maxSpecialAmmo;
+            }
+            CalculateImmortalValues();
+        }
+
+        /// <summary>
+        /// Weight The Brolander's sword gives the unit killed in `killData`, or 0 when that unit is a hero or `owner` is dead, using a special or in a melee.
+        /// </summary>
+        internal static int KillReportWeight(KillData killData, BroBase owner, IAbilityOwner hero)
+        {
             Unit unit = killData.killedUnit;
             if (owner.health <= 0 || hero.UsingSpecial || hero.DoingMelee || unit.IsHero)
             {
-                return;
+                return 0;
             }
             int weight = 0;
             if (unit is Alien)
@@ -636,20 +663,7 @@ namespace BroMakerLib.Vanilla.Specials
             {
                 weight += 1;
             }
-            enemiesSlain += weight;
-            int num = enemiesSlain / Mathf.Max(1, enemiesSlainPerPowerValue);
-            if (num > owner.SpecialAmmo)
-            {
-                levelUpZapTime = 1f;
-                levelUpZapCounter = 0f;
-                hero.CreateElectricShockPuff(3f);
-                owner.SpecialAmmo = num;
-            }
-            if (owner.SpecialAmmo > maxSpecialAmmo)
-            {
-                owner.SpecialAmmo = maxSpecialAmmo;
-            }
-            CalculateImmortalValues();
+            return weight;
         }
 
         public override void HandleAfterCalculateMovement()

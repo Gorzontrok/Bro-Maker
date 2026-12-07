@@ -81,16 +81,20 @@ namespace BroMakerLib.Abilities
         [JsonIgnore]
         public bool forceDashingOnCustomStart = false;
 
-        /// <summary>Sounds played when the melee strike connects with a unit.</summary>
+        /// <summary>The `SoundHolder`'s `meleeHitSound`, taken from the `SourceBroType` prefab when JSON leaves it unset.</summary>
         public AudioClip[] meleeHitSounds;
 
-        /// <summary>Sounds played when the melee swing misses.</summary>
         public AudioClip[] missSounds;
 
-        /// <summary>Sounds played when melee hits terrain (knife-type melees).</summary>
+        /// <summary>
+        /// The `SoundHolder`'s `meleeHitTerrainSound`, which a knife-type melee's strike plays on terrain, taken from the `SourceBroType` prefab when JSON leaves it unset.
+        /// </summary>
         public AudioClip[] meleeHitTerrainSounds;
 
-        /// <summary>Alternate hit sounds used by non-knife melees and terrain hits.</summary>
+        /// <summary>
+        /// The `SoundHolder`'s `alternateMeleeHitSound`, which any other melee type's strike plays on terrain and most non-knife presets also play on a unit hit, taken from the
+        /// `SourceBroType` prefab when JSON leaves it unset.
+        /// </summary>
         public AudioClip[] alternateMeleeHitSounds;
 
         /// <summary>Called once when the bro spawns. Parses `damageType`, then calls `CacheSoundsFromPrefab`.</summary>
@@ -223,11 +227,20 @@ namespace BroMakerLib.Abilities
             }
         }
 
+        /// <summary>Runs the owner's `AnimateMeleeCommon` and applies `frameRate`, unless that call started throwing back a grabbed mook.</summary>
+        protected void AnimateMeleeCommonWithFrameRate()
+        {
+            hero.AnimateMeleeCommon();
+            if (owner.heldMook == null)
+            {
+                hero.FrameRate = frameRate;
+            }
+        }
+
         /// <summary>Called each frame during the melee animation.</summary>
         public virtual void AnimateMelee()
         {
-            hero.AnimateMeleeCommon();
-            hero.FrameRate = frameRate;
+            AnimateMeleeCommonWithFrameRate();
             int col = animationColumn + Mathf.Clamp(owner.frame, 0, animationFrameCount - 1);
             int row = animationRow;
             if (!hero.StandingMelee)
@@ -459,6 +472,12 @@ namespace BroMakerLib.Abilities
             }
             EffectsController.CreateProjectilePopWhiteEffect(X + (owner.width * owner.transform.localScale.x), Y + owner.height + 4f);
             return true;
+        }
+
+        internal static bool ShowsSheet(Material current, Material sheet)
+        {
+            // A read of `Renderer.material` swaps in a per-renderer copy of the sheet, which keeps its texture.
+            return current != null && (current == sheet || (sheet.mainTexture != null && current.mainTexture == sheet.mainTexture));
         }
     }
 }

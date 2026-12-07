@@ -1,5 +1,6 @@
 using BroMakerLib.Abilities;
 using BroMakerLib.Attributes;
+using BroMakerLib.Vanilla.Melees;
 using HarmonyLib;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -134,6 +135,7 @@ namespace BroMakerLib.Vanilla.Specials
                 }
                 else
                 {
+                    (hero.MeleeAbility as CherryBrolingMelee)?.CancelSomersault();
                     somersaulting = true;
                     somersaultFrame = 0;
                     owner.actionState = ActionState.Jumping;
@@ -174,6 +176,12 @@ namespace BroMakerLib.Vanilla.Specials
             }
         }
 
+        internal void CancelSomersault()
+        {
+            somersaulting = false;
+            somersaultFrame = 0;
+        }
+
         public override bool HandleKnock(DamageType damageType, float xI, float yI, bool forceTumble)
         {
             knockStartXI = owner.xI;
@@ -205,8 +213,7 @@ namespace BroMakerLib.Vanilla.Specials
             }
             if (somersaulting && (owner.actionState != ActionState.Jumping || hero.WallDrag))
             {
-                somersaulting = false;
-                somersaultFrame = 0;
+                CancelSomersault();
             }
             return true;
         }
@@ -230,16 +237,14 @@ namespace BroMakerLib.Vanilla.Specials
 
         public override void HandleAfterLand()
         {
-            somersaulting = false;
-            somersaultFrame = 0;
+            CancelSomersault();
         }
 
         public override bool HandleWallDrag(bool value)
         {
             if (value)
             {
-                somersaulting = false;
-                somersaultFrame = 0;
+                CancelSomersault();
             }
             return base.HandleWallDrag(value);
         }
@@ -248,7 +253,7 @@ namespace BroMakerLib.Vanilla.Specials
         {
             deltaTimeScaled = false;
             // The somersault skips the owner's whole RunFiring; vanilla's gate only blocks Cherry Broling's own shots.
-            if (somersaulting || (ownerIsCherryBroling && somersaultingRef((CherryBroling)owner)))
+            if (somersaulting || (ownerIsCherryBroling && somersaultingRef((CherryBroling)owner)) || ((hero.MeleeAbility as CherryBrolingMelee)?.somersaulting ?? false))
             {
                 if (ownerIsCherryBroling)
                 {
