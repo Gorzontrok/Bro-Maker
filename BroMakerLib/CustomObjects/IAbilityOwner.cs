@@ -129,10 +129,14 @@ namespace BroMakerLib.CustomObjects
         float PressedJumpInAirSoJumpIfTouchGroundGrace { get; }
         bool ChimneyFlip { get; set; }
         bool ChimneyFlipConstrained { get; }
+        int ChimneyFlipFrames { get; }
+        int PerformanceGrunCount { get; set; }
         float AvatarAngryTime { get; set; }
         bool ControllingProjectile { get; set; }
         bool WallClimbing { get; }
         float FrozenTime { get; }
+        bool HasReportedKill { get; set; }
+        bool IsZombie { get; set; }
         float LastJumpTime { get; set; }
         float LastButtonJumpTime { get; set; }
         float HighFiveBoostTime { get; set; }
@@ -167,8 +171,11 @@ namespace BroMakerLib.CustomObjects
         void ApplyFallingGravity();
         void Jump(bool wallJump);
         void AnimateJumping();
+        void SetDeathType(DamageType damageType, int health);
+        void NotifyDeathType();
 
         void TriggerBroSpecialEvent();
+        void CreateElectricShockPuff(float yOffset);
         void PlayAttackSound();
         void PlayAttackSound(float v);
         void UseFire();

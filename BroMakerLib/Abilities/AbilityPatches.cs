@@ -74,6 +74,56 @@ namespace BroMakerLib.Abilities
         }
     }
 
+    // Rotors.Update only recognizes a native Brominator in brominatorMode, so a cross-bro owner in metal mode would pass through the rotors unnoticed.
+    [HarmonyPatch(typeof(Rotors), "Update")]
+    internal static class Rotors_Update_Patch
+    {
+        private static void Postfix(Mookopter ___mookKopter, BoxCollider ___boxCollider)
+        {
+            foreach (Player player in HeroController.players)
+            {
+                if (player == null || player.character == null || player.character is Brominator)
+                {
+                    continue;
+                }
+
+                IAbilityOwner customHero = player.character as IAbilityOwner;
+                if (customHero == null)
+                {
+                    continue;
+                }
+
+                if (!(customHero.SpecialAbility is BrominatorSpecial brominatorSpecial) || !brominatorSpecial.BrominatorMode)
+                {
+                    continue;
+                }
+
+                TestVanDammeAnim character = player.character;
+                if (___boxCollider.bounds.Contains(character.transform.position))
+                {
+                    ___mookKopter.Damage(___mookKopter.health, DamageType.Crush, character.xI, character.yI, (int)Mathf.Sign(character.xI), character, character.X, character.Y);
+                }
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(VanDammeBro), "CalculateKickForce")]
+    internal static class VanDammeBro_CalculateKickForce_Patch
+    {
+        private static void Postfix(VanDammeBro __instance, ref float __result)
+        {
+            if (__instance is BroniversalSoldier)
+            {
+                return;
+            }
+            IAbilityOwner customHero = __instance as IAbilityOwner;
+            if (customHero != null && customHero.SpecialAbility is BroniversalSoldierSpecial serum && serum.SerumFrenzy)
+            {
+                __result *= serum.frenzyKickForceMultiplier;
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(BoondockBro), "ReduceLives")]
     internal static class BoondockBro_ReduceLives_Patch
     {

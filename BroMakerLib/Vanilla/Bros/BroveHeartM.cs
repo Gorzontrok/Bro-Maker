@@ -260,10 +260,14 @@ namespace BroMakerLib.Vanilla.Bros
         float IAbilityOwner.PressedJumpInAirSoJumpIfTouchGroundGrace => pressedJumpInAirSoJumpIfTouchGroundGrace;
         bool IAbilityOwner.ChimneyFlip { get => chimneyFlip; set => chimneyFlip = value; }
         bool IAbilityOwner.ChimneyFlipConstrained => chimneyFlipConstrained;
+        int IAbilityOwner.ChimneyFlipFrames => chimneyFlipFrames;
+        int IAbilityOwner.PerformanceGrunCount { get => performanceGrunCount; set => performanceGrunCount = value; }
         float IAbilityOwner.AvatarAngryTime { get => avatarAngryTime; set => avatarAngryTime = value; }
         bool IAbilityOwner.ControllingProjectile { get => controllingProjectile; set => controllingProjectile = value; }
         bool IAbilityOwner.WallClimbing => wallClimbing;
         float IAbilityOwner.FrozenTime => frozenTime;
+        bool IAbilityOwner.HasReportedKill { get => hasReportedKill; set => hasReportedKill = value; }
+        bool IAbilityOwner.IsZombie { get => isZombie; set => isZombie = value; }
         float IAbilityOwner.LastJumpTime { get => lastJumpTime; set => lastJumpTime = value; }
         float IAbilityOwner.LastButtonJumpTime { get => lastButtonJumpTime; set => lastButtonJumpTime = value; }
         float IAbilityOwner.HighFiveBoostTime { get => highFiveBoostTime; set => highFiveBoostTime = value; }
@@ -304,8 +308,11 @@ namespace BroMakerLib.Vanilla.Bros
         void IAbilityOwner.ApplyFallingGravity() => ApplyFallingGravity();
         void IAbilityOwner.Jump(bool wallJump) => Jump(wallJump);
         void IAbilityOwner.AnimateJumping() => AnimateJumping();
+        void IAbilityOwner.SetDeathType(DamageType damageType, int health) => SetDeathType(damageType, health);
+        void IAbilityOwner.NotifyDeathType() => NotifyDeathType();
 
         void IAbilityOwner.TriggerBroSpecialEvent() => TriggerBroSpecialEvent();
+        void IAbilityOwner.CreateElectricShockPuff(float yOffset) => CreateElectricShockPuff(yOffset);
         void IAbilityOwner.PlayAttackSound() => PlayAttackSound();
         void IAbilityOwner.PlayAttackSound(float v) => PlayAttackSound(v);
         void IAbilityOwner.UseFire() => UseFire();
@@ -1327,6 +1334,16 @@ namespace BroMakerLib.Vanilla.Bros
                     return;
                 }
             }
+            if (!doingMelee && !this.GetFieldValue<bool>("disarmed"))
+            {
+                foreach (AbilityBase a in abilities)
+                {
+                    if (a != null && !a.HandleStartMeleeAttack())
+                    {
+                        return;
+                    }
+                }
+            }
             base.StartMelee();
         }
 
@@ -1804,6 +1821,15 @@ namespace BroMakerLib.Vanilla.Bros
                 a?.HandleAfterRevive(playerNum, isUnderPlayerControl, reviveSource, result);
             }
             return result;
+        }
+
+        public override void ReceiveHeroKillReport(KillData killData)
+        {
+            base.ReceiveHeroKillReport(killData);
+            foreach (AbilityBase a in abilities)
+            {
+                a?.HandleAfterReceiveHeroKillReport(killData);
+            }
         }
 
         protected override void CheckNotifyDeathType()

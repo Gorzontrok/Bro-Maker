@@ -426,8 +426,8 @@ namespace BroMakerLib.Abilities
         public virtual bool HandleStartMelee() => true;
 
         /// <summary>
-        /// Called after the melee type is resolved, when the bro's own melee attack is about to start. Not called for the knife swing vanilla reroutes to while standing on an
-        /// animal.
+        /// Called when a melee attack, the bro's own or an ability's, is about to start: after the melee type is resolved, or, for a `BroveHeart`'s armed sword throw, which
+        /// resolves none, before the throw. Not called for the knife swing vanilla reroutes to while standing on an animal.
         /// </summary>
         /// <returns>True to run original, false to skip.</returns>
         public virtual bool HandleStartMeleeAttack() => true;
@@ -544,6 +544,12 @@ namespace BroMakerLib.Abilities
 
         /// <summary>Called after revive logic runs. `result` is what the base method returned. Pair with `HandleRevive`.</summary>
         public virtual void HandleAfterRevive(int playerNum, bool isUnderPlayerControl, TestVanDammeAnim reviveSource, bool result) { }
+
+        /// <summary>
+        /// Called after kill-report logic runs, once for each kill the game credits to the bro, by any weapon, while the bro counts as alive, which can happen on clients that
+        /// don't control the bro. For a thrown mook's death the game passes the thrower as the killed unit.
+        /// </summary>
+        public virtual void HandleAfterReceiveHeroKillReport(KillData killData) { }
 
         /// <summary>Called each frame after the bro dies until its death type is recorded in the level statistics.</summary>
         /// <returns>True to run original, false to skip.</returns>

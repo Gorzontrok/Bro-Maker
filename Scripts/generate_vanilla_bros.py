@@ -171,6 +171,7 @@ def generate_bro(template, bro):
 
     for key, marker, indent in (
         ("meleeStartGuards", "MELEE_START_GUARDS", "                    "),
+        ("hostMeleeStartGuards", "HOST_MELEE_START_GUARDS", "            "),
         ("members", "MEMBERS", "        "),
         ("afterCheckInput", "AFTER_CHECK_INPUT", "            "),
     ):

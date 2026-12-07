@@ -391,6 +391,23 @@
                         "defaultGunMaterial"
                     ]
                 }
+            ],
+            "hostMeleeStartGuards": [
+                {
+                    "type": "raw",
+                    "code": [
+                        "if (!doingMelee && !this.GetFieldValue<bool>(\"disarmed\"))",
+                        "{",
+                        "    foreach (AbilityBase a in abilities)",
+                        "    {",
+                        "        if (a != null && !a.HandleStartMeleeAttack())",
+                        "        {",
+                        "            return;",
+                        "        }",
+                        "    }",
+                        "}"
+                    ]
+                }
             ]
         },
         {
