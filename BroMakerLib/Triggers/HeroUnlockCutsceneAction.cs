@@ -71,7 +71,11 @@ namespace BroMakerLib.Triggers
                     {
                         BroUnlockManager.CheckLevelUnlocks(LevelSelectionController.currentCampaign.name);
                     }
-                    Cutscenes.CustomCutsceneController.LoadHeroCutscene(BroMakerUtilities.GetVariantValue(hero.GetInfo().Cutscene, 0), 0.2f, info.finishCampaignAfterCutscene);
+                    Cutscenes.CustomIntroCutscene cutscene = BroMakerUtilities.GetVariantValue(hero.GetInfo().Cutscene, 0);
+                    if (cutscene != null)
+                    {
+                        Cutscenes.CustomCutsceneController.LoadHeroCutscene(cutscene, 0.2f, info.finishCampaignAfterCutscene);
+                    }
                     state = TriggerActionState.Done;
                 }
                 catch (Exception ex)

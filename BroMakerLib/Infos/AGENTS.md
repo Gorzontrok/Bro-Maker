@@ -30,7 +30,7 @@
 ## Parameters
 
 - Each `parameters` key names a `[Parameter]` method exactly; a typo or type mismatch logs an error and skips the entry.
-- `Sprite`, `GunSprite`, `GunSpriteOffset`, `SpecialIcons`, `SpecialIconOffset`, `SpecialIconSpacing`, `Avatar` and the `cutscene` list each take one value (shared) or exactly `VariantCount` values, the largest count among them. An empty list reads as unset, except that a `cutscene` list given as `[]` or `null` means no cutscene, and the unlock-cutscene trigger then logs a Warning and doesn't finish the campaign (an omitted one holds one default cutscene); a list of two or more entries that isn't `VariantCount` long stops the bro with an Error: a `CustomHero` bro fails to spawn, a `*M` wrapper bro spawns disabled.
+- `Sprite`, `GunSprite`, `GunSpriteOffset`, `SpecialIcons`, `SpecialIconOffset`, `SpecialIconSpacing`, `Avatar` and the `cutscene` list each take one value (shared) or exactly `VariantCount` values, the largest count among them. An empty list reads as unset, except that a `cutscene` list given as `[]` or `null` means no cutscene, and the unlock-cutscene trigger then plays nothing and doesn't finish the campaign (an omitted one holds one default cutscene); a list of two or more entries that isn't `VariantCount` long stops the bro with an Error: a `CustomHero` bro fails to spawn, a `*M` wrapper bro spawns disabled.
 - A list-filling parameter does nothing once its list is filled, so the first call wins.
 - `BetterAnimation` is `true` when omitted. `Halo`, `BetterAnimation` and `JetPackSprite` act only on `true`; `false` resets nothing.
 - `SpecialIcons` takes `"icon.png"` (shared), `["a.png", "b.png"]` (one set, an icon per special ammo slot) or `[["v1a.png", "v1b.png"], ["v2a.png"]]` (a set per variant).

@@ -162,39 +162,46 @@ namespace BroMakerLib
                     LoadHero.willPlayCutscene[__instance.playerNum] = false;
                     LoadHero.anyCustomSpawning = true;
 
-                    if (BroSpawnManager.LastSpawnWasUnlock)
+                    TestVanDammeAnim bro;
+                    try
                     {
-                        CustomBroInfo info = choice.GetInfo();
-                        BroUnlockConfig unlockConfig = info?.UnlockConfig;
-
-                        if (info.Cutscene.Count > 0 && info.Cutscene[0].playCutsceneOnFirstSpawn)
+                        if (BroSpawnManager.LastSpawnWasUnlock)
                         {
-                            LoadHero.playCutscene = true;
+                            CustomBroInfo info = choice.GetInfo();
+                            BroUnlockConfig unlockConfig = info?.UnlockConfig;
+
+                            if (info.Cutscene.Count > 0 && info.Cutscene[0].playCutsceneOnFirstSpawn)
+                            {
+                                LoadHero.playCutscene = true;
+                            }
+                        }
+
+                        LoadHero.spawnFromPlayer = __instance.rescuingThisBro != null;
+
+                        bro = choice.LoadBro(__instance.playerNum);
+                        if (bro != null && LoadHero.playCutscene)
+                        {
+                            CustomIntroCutscene cutscene = BroMakerUtilities.GetVariantValue(choice.GetInfo().Cutscene, (bro as ICustomHero).CurrentVariant);
+                            if (cutscene != null)
+                            {
+                                CustomCutsceneController.LoadHeroCutscene(cutscene);
+                            }
                         }
                     }
-
-                    LoadHero.spawnFromPlayer = __instance.rescuingThisBro != null;
-
-                    TestVanDammeAnim bro = choice.LoadBro(__instance.playerNum);
-                    if (bro == null)
+                    finally
                     {
-                        BMLogger.Log($"Custom bro '{choice.name}' failed to load, keeping the vanilla bro");
                         __instance.changingBroFromTrigger = false;
                         LoadHero.spawningCustomBro[__instance.playerNum] = false;
                         LoadHero.anyCustomSpawning = false;
-                        BroSpawnManager.RestoreVanillaSpawn(__instance);
-                        return;
-                    }
-
-                    if (LoadHero.playCutscene)
-                    {
-                        CustomCutsceneController.LoadHeroCutscene(BroMakerUtilities.GetVariantValue(choice.GetInfo().Cutscene, (bro as ICustomHero).CurrentVariant));
+                        LoadHero.broBeingRescued = false;
                         LoadHero.playCutscene = false;
                     }
-                    __instance.changingBroFromTrigger = false;
-                    LoadHero.spawningCustomBro[__instance.playerNum] = false;
-                    LoadHero.anyCustomSpawning = false;
-                    LoadHero.broBeingRescued = false;
+
+                    if (bro == null)
+                    {
+                        BMLogger.Log($"Custom bro '{choice.name}' failed to load, keeping the vanilla bro");
+                        BroSpawnManager.RestoreVanillaSpawn(__instance);
+                    }
                 }
             }
             catch (Exception e)
