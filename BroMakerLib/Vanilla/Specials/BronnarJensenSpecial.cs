@@ -21,7 +21,10 @@ namespace BroMakerLib.Vanilla.Specials
         /// <summary>Gun sprite column the throw animation counts down from, one column per frame.</summary>
         public int throwGunColumn = 5;
 
-        /// <summary>Gun sprite row used by the throw animation, and on a bro other than Bronnar Jensen by its recoil.</summary>
+        /// <summary>
+        /// Gun sprite row used by the throw animation, and on a bro other than Bronnar Jensen by its recoil. Other art on this row shows during the throw, so a bro with its own
+        /// gun art needs a row laid out for it.
+        /// </summary>
         public int throwGunRow = 0;
 
         [JsonIgnore] private RemoteControlExplosiveCar remoteControlVehiclePrefab;

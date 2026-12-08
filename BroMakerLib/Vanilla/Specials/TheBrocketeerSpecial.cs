@@ -9,7 +9,8 @@ namespace BroMakerLib.Vanilla.Specials
 {
     /// <summary>
     /// The Brocketeer's dive-bomb special. It acts on press without an animation, so `animationRow`, `animationColumn`, `animationFrameCount`, `frameRate`, `triggerFrame`,
-    /// `instantUse`, `blockMovement` and `deactivateGun` have no effect.
+    /// `instantUse`, `blockMovement` and `deactivateGun` have no effect. With a Bro Lee airdash passive attached, the dive's fast fall draws that passive's `downDashColumn` on
+    /// its `animationRow` unless its `enableCustomAirdashAnimation` is false.
     /// </summary>
     [SpecialPreset("Brocketeer")]
     public class TheBrocketeerSpecial : SpecialAbility
@@ -126,7 +127,7 @@ namespace BroMakerLib.Vanilla.Specials
         /// </summary>
         public float dashBlastSoundVolume = 0.5f;
 
-        /// <summary>Volume of the sound played when a dash commits.</summary>
+        /// <summary>Volume of `specialAttackSounds`, played when the special's own dive commits.</summary>
         public float airdashSoundVolume = 0.5f;
 
         public AudioClip jetpackLiftSound;

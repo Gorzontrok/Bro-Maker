@@ -46,10 +46,10 @@ namespace BroMakerLib.Vanilla.Specials
         /// <summary>Damage dealt per palm strike hit.</summary>
         public int palmDamage = 3;
 
-        /// <summary>Horizontal hit radius of the palm strike, in world units.</summary>
+        /// <summary>Horizontal hit radius of the palm strike, in world units. The strike hits one enemy.</summary>
         public float palmXRange = 8f;
 
-        /// <summary>Vertical hit radius of the palm strike, in world units.</summary>
+        /// <summary>Vertical hit radius of the palm strike, in world units. The strike hits one enemy.</summary>
         public float palmYRange = 8f;
 
         /// <summary>Horizontal offset from the bro's position to the palm strike origin.</summary>

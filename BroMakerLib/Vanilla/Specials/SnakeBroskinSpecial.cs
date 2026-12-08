@@ -59,8 +59,8 @@ namespace BroMakerLib.Vanilla.Specials
         }
 
         /// <summary>
-        /// Grenade used as the hologram decoy, which is the teleport target, so exactly one is always thrown and `count` and `spread` have no effect, and the hologram never
-        /// explodes, so `damage` has none either, while a `name` whose grenade isn't a hologram is thrown with no teleport to follow.
+        /// Grenade used as the hologram decoy, which is the teleport target, so exactly one is always thrown and `count` and `spread` have no effect. The hologram never explodes,
+        /// so `damage` does nothing on it, while a `name` whose grenade isn't a hologram is thrown with no teleport to follow and deals `damage`.
         /// </summary>
         public GrenadeConfig grenade = new GrenadeConfig
         {

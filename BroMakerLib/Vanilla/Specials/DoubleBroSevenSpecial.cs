@@ -20,7 +20,10 @@ namespace BroMakerLib.Vanilla.Specials
         /// <summary>Parses `overflowSpecialType` by name; falls back to `TearGas` if parsing fails.</summary>
         Fallback,
 
-        /// <summary>Passes the raw ammo value through unchanged, so ammo above 5 selects no gadget.</summary>
+        /// <summary>
+        /// Passes the raw ammo value through unchanged, so ammo above 5 selects no gadget but still spends one special ammo on `triggerFrame`, except at 100, which plays the
+        /// balaclava removal.
+        /// </summary>
         Skip
     }
 

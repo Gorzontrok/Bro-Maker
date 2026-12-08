@@ -11,7 +11,8 @@ namespace BroMakerLib.Vanilla.Specials
     /// <summary>
     /// The Brolander's Quickening lightning burst. `animationRow` sets the row of both stages, and `animationColumn` and `frameRate` drive only the wind-up stage.
     /// `animationFrameCount` only stops the wind-up's column from advancing past `animationColumn + animationFrameCount - 1`, and `triggerFrame`, `instantUse` and
-    /// `deactivateGun` have no effect. The zaps play `specialAttackSounds`, as do the level-up burst and the leveled-up trail bursts on a bro that isn't The Brolander.
+    /// `deactivateGun` have no effect. The zaps play `specialAttackSounds`, as do the level-up burst and the leveled-up and near-full trail bursts on a bro that isn't The
+    /// Brolander.
     /// </summary>
     [SpecialPreset("TheBrolander")]
     public class TheBrolanderSpecial : SpecialAbility
@@ -40,7 +41,9 @@ namespace BroMakerLib.Vanilla.Specials
 
         public int zapRange = 100;
 
-        /// <summary>Special ammo cap and the ammo level the leveled-up trail runs at, with no effect when the owner is The Brolander.</summary>
+        /// <summary>
+        /// Special ammo cap and the ammo level the leveled-up trail runs at, one short of which the near-full trail runs, with no effect when the owner is The Brolander.
+        /// </summary>
         public int maxSpecialAmmo = 5;
 
         /// <summary>
@@ -94,13 +97,13 @@ namespace BroMakerLib.Vanilla.Specials
         /// <summary>Playback volume of the level-up burst sound; no effect when the owner is The Brolander.</summary>
         public float levelUpZapSoundVolume = 0.23f;
 
-        /// <summary>Damage dealt by the area hit of the level-up burst and the leveled-up trail; no effect when the owner is The Brolander.</summary>
+        /// <summary>Damage dealt by the area hit of the level-up burst and the leveled-up and near-full trails; no effect when the owner is The Brolander.</summary>
         public int levelUpHitDamage = 3;
 
-        /// <summary>Horizontal range of the area hit of the level-up burst and the leveled-up trail; no effect when the owner is The Brolander.</summary>
+        /// <summary>Horizontal range of the area hit of the level-up burst and the leveled-up and near-full trails; no effect when the owner is The Brolander.</summary>
         public float levelUpHitRangeX = 14f;
 
-        /// <summary>Vertical range of the area hit of the level-up burst and the leveled-up trail; no effect when the owner is The Brolander.</summary>
+        /// <summary>Vertical range of the area hit of the level-up burst and the leveled-up and near-full trails; no effect when the owner is The Brolander.</summary>
         public float levelUpHitRangeY = 10f;
 
         /// <summary>
@@ -125,7 +128,7 @@ namespace BroMakerLib.Vanilla.Specials
         /// </summary>
         public int nearLeveledUpTrailSoundInterval = 25;
 
-        /// <summary>Playback volume of the burst accompanying the leveled-up trail; no effect when the owner is The Brolander.</summary>
+        /// <summary>Playback volume of the burst accompanying the leveled-up and near-full trails; no effect when the owner is The Brolander.</summary>
         public float leveledUpTrailSoundVolume = 0.13f;
 
         /// <summary>Looping hum played while the Quickening is active and, on a bro that isn't The Brolander, while it waits to come back to life.</summary>
