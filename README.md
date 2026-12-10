@@ -2,7 +2,7 @@
 
  This mod allows you to make custom Bros for Broforce.
 
- If you're new to Broforce modding, start with the [getting started guide](https://github.com/alexneargarder/Broforce-Templates/blob/master/ONBOARDING.md).
+ If you're new to Broforce modding, start with the [getting started guide](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/ONBOARDING.md).
 
  Thanks to alexneargarder who laid the groundwork for custom bros.
 
@@ -26,11 +26,11 @@
 In order to spawn with a Custom Bro you need to install one.
 
 Once you are in a level, open the menu of BroMaker and click on the name of a bro, and click Switch to Bro.
-![GUI](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/LoadBroGUI.png)
+![GUI](https://github.com/Broforce-Modding/Bro-Maker/blob/main/images/LoadBroGUI.png)
 
 
 You can also set the mod to have a chance for you to automatically spawn as a custom bro.
-![GUI](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/SettingsGUI.png)
+![GUI](https://github.com/Broforce-Modding/Bro-Maker/blob/main/images/SettingsGUI.png)
 
 ## Published Custom Bros
 
@@ -48,6 +48,6 @@ These are some of the custom bros published on Thunderstore. The [Bros category]
 
 ## Guide for Developers
 
-[Wiki](https://github.com/Gorzontrok/Bro-Maker/wiki)
+[Wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki)
 
 The `release` branch is always the version on Thunderstore and builds against RocketLib's `release` branch, so use those if you want to build against or patch the published versions. `main` can need a RocketLib that isn't released yet.

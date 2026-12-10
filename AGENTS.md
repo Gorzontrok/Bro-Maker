@@ -1,10 +1,10 @@
 # Bro-Maker
 
-BroMakerLib is the Broforce framework for custom playable bros: sprites, variants, abilities, intro cutscenes and unlocks. It requires [RocketLib](https://github.com/Gorzontrok/RocketLib).
+BroMakerLib is the Broforce framework for custom playable bros: sprites, variants, abilities, intro cutscenes and unlocks. It requires [RocketLib](https://github.com/Broforce-Modding/RocketLib).
 
 A BroMakerLib feature is added, kept or removed on whether it is useful for writing mods: judge it by what a mod could do with it, never by which mods exist today or what they use.
 
-What a BroMakerLib change breaks is a different question: settle it by searching the repos that build on BroMakerLib ([BroforceMods](https://github.com/alexneargarder/BroforceMods), [CustomBros](https://github.com/Gorzontrok/CustomBros), [VojkanBroforceMods](https://github.com/VojkanSE87/BroforceMods), and the `Bro Template` and `JSON Bro Template` in [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)), never by supposing a mod that isn't among them. Also run `make compat-check`, which names the published Thunderstore mods the build breaks, including breaks a source search misses: an added optional parameter, a changed return type or a field turned property can compile from source but leave a DLL built before it referencing a member that no longer exists.
+What a BroMakerLib change breaks is a different question: settle it by searching the repos that build on BroMakerLib ([BroforceMods](https://github.com/alexneargarder/BroforceMods), [CustomBros](https://github.com/Gorzontrok/CustomBros), [VojkanBroforceMods](https://github.com/VojkanSE87/BroforceMods), and the `Bro Template` and `JSON Bro Template` in [Broforce-Templates](https://github.com/Broforce-Modding/Broforce-Templates)), never by supposing a mod that isn't among them. Also run `make compat-check`, which names the published Thunderstore mods the build breaks, including breaks a source search misses: an added optional parameter, a changed return type or a field turned property can compile from source but leave a DLL built before it referencing a member that no longer exists.
 
 - A programmed bro derives from `CustomHero` (gun) or `SwordHero` (melee) and is registered with `[HeroPreset]`.
 - A bro JSON's `CharacterPreset` names a hero preset. Only the vanilla presets' `*M` wrappers and classes derived from them host abilities (the JSON's `special` / `melee` / `passives`); `CustomHero` and `SwordHero` ignore those blocks.
@@ -25,7 +25,7 @@ What a BroMakerLib change breaks is a different question: settle it by searching
 
 - Before reporting a game run, account for every crash, error, exception and Issues panel entry its log holds: trace it to its cause in source, or show it in a vanilla or default-branch run of the same steps.
 - Never crash the game on purpose, or drive it with a load normal play doesn't produce.
-- A change a player meets in game is done once every new UMM log line is fixed or explained and each scenario script [unity-inspector-mcp's `script-format.md`](https://github.com/alexneargarder/unity-inspector-mcp/blob/master/.claude/skills/unity-inspector-test-scripts/references/script-format.md) names for it has passed on the final build or on an earlier build whose difference from the final one changes nothing that script builds or runs.
+- A change a player meets in game is done once every new UMM log line is fixed or explained and each scenario script [unity-inspector-mcp's `script-format.md`](https://github.com/Broforce-Modding/unity-inspector-mcp/blob/master/.claude/skills/unity-inspector-test-scripts/references/script-format.md) names for it has passed on the final build or on an earlier build whose difference from the final one changes nothing that script builds or runs.
 
 ## Code style
 
@@ -79,7 +79,7 @@ These rules cover every C# file in the repo. No comment, XML docs included, carr
 ## Docs
 
 - Repo docs (`AGENTS.md` files, READMEs, changelogs) state the current contract only: no other project's defects, transitional caveats or fixes in progress.
-- A change to BroMakerLib's public API or behavior updates the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki) page documenting it, in the same change.
+- A change to BroMakerLib's public API or behavior updates the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki) page documenting it, in the same change.
 - Working bros to learn from: Furibrosa, Mission Impossibro, Captain Ameribro and the other bros in [BroforceMods](https://github.com/alexneargarder/BroforceMods).
 
 ## Releases
@@ -96,7 +96,7 @@ Install BroMakerLib only through its build (`make build`), never by copying a DL
 
 After changing RocketLib, rebuild it with `make -C ../RocketLib build` from this repo's root, with the clones side by side: BroMakerLib compiles against its installed build.
 
-`Scripts/BroforceModBuild.targets`, `Scripts/Makefile.common`, `Scripts/BroforceMods.DotSettings`, `.editorconfig` and `LocalBroforcePath.example.props` are Broforce-Templates' build files, edited there and synced here, never edited in this repo; their facts are in [Broforce-Templates' Scripts/AGENTS.md](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/AGENTS.md).
+`Scripts/BroforceModBuild.targets`, `Scripts/Makefile.common`, `Scripts/BroforceMods.DotSettings`, `.editorconfig` and `LocalBroforcePath.example.props` are Broforce-Templates' build files, edited there and synced here, never edited in this repo; their facts are in [Broforce-Templates' Scripts/AGENTS.md](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/Scripts/AGENTS.md).
 
 ## Index
 
