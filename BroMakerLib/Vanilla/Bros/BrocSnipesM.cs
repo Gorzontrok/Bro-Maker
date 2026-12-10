@@ -75,27 +75,6 @@ namespace BroMakerLib.Vanilla.Bros
             try
             {
                 this.StandardBeforeAwake();
-
-                if (Info.BetterAnimationDefaulted)
-                {
-                    BrocSnipes awakePrefab = HeroController.GetHeroPrefab(HeroType.Broc).As<BrocSnipes>();
-                    if (awakePrefab != null)
-                    {
-                        if (!Info.beforeAwake.ContainsKey("doRollOnLand"))
-                        {
-                            doRollOnLand = awakePrefab.doRollOnLand;
-                        }
-                        if (!Info.beforeAwake.ContainsKey("useNewHighFivingFrames"))
-                        {
-                            useNewHighFivingFrames = awakePrefab.useNewHighFivingFrames;
-                        }
-                        if (!Info.beforeAwake.ContainsKey("hasNewAirFlexFrames"))
-                        {
-                            hasNewAirFlexFrames = awakePrefab.hasNewAirFlexFrames;
-                        }
-                    }
-                }
-
                 specialAbility = AbilityFactory.CreateSpecial(Info.special, this);
                 meleeAbility = AbilityFactory.CreateMelee(Info.melee, this);
                 passives = AbilityFactory.CreatePassives(Info.passives, this);

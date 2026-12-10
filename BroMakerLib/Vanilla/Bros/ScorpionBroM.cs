@@ -75,19 +75,6 @@ namespace BroMakerLib.Vanilla.Bros
             try
             {
                 this.StandardBeforeAwake();
-
-                if (Info.BetterAnimationDefaulted)
-                {
-                    ScorpionBro awakePrefab = HeroController.GetHeroPrefab(HeroType.ScorpionBro).As<ScorpionBro>();
-                    if (awakePrefab != null)
-                    {
-                        if (!Info.beforeAwake.ContainsKey("hasNewAirFlexFrames"))
-                        {
-                            hasNewAirFlexFrames = awakePrefab.hasNewAirFlexFrames;
-                        }
-                    }
-                }
-
                 specialAbility = AbilityFactory.CreateSpecial(Info.special, this);
                 meleeAbility = AbilityFactory.CreateMelee(Info.melee, this);
                 passives = AbilityFactory.CreatePassives(Info.passives, this);

@@ -6,7 +6,6 @@
 
 - `bros` stays sorted case-insensitively by `className` (`<BaseBro>M`). `heroType` can differ from `baseClass`; a bro with no `HeroType` of its own borrows another's prefab (`BroshipTrooper` takes `Rambro`'s) and sets the fields it needs in `nullFixes`.
 - `nullFixes` emit into `PrefabSetup()`, run on the cached prefab after it copies the vanilla component's serialized fields.
-- `awakeFixes` emit into `Awake()` after `StandardBeforeAwake()` and before `base.Awake()`, to restore the vanilla value of a flag the default `BetterAnimation` parameter forces on; they run only when the bro's JSON leaves `BetterAnimation` out.
 - `postSpriteFixes` emit at the end of `Awake()`'s `try`, after `StandardAfterAwake()`: the only point in `Awake()` where the custom sheet is on the renderer. They emit in config order, so a fix that depends on another is listed after it.
 - `cacheResyncs` emit into `Start()`, each entry by its required `stage`: `beforeStart` after `StandardBeforeStart()` and before `base.Start()`, `afterStart` after `StandardAfterStart()`. Use them to re-copy a value the bro's own `Awake` or `Start` cached before a `beforeStart` / `afterStart` override landed.
 - `meleeStartGuards` emit into `StartMelee()`, before the melee ability starts a melee-button melee it takes.
@@ -16,9 +15,8 @@
 
 ## Fix types
 
-`awakeFixes` take only `prefabCopy`; `postSpriteFixes` only `setValue` and `replaceIfVanilla`; every other list only `raw`. A wrong type in any list, or a `cacheResyncs` entry without a valid `stage`, stops the generator with an error.
+`postSpriteFixes` take only `setValue` and `replaceIfVanilla`; every other list only `raw`. A wrong type in any list, or a `cacheResyncs` entry without a valid `stage`, stops the generator with an error.
 
-- `prefabCopy` (`fields`): copies each field from the vanilla prefab, except one the bro's `beforeAwake` sets.
 - `setValue` (`field`, `value`) assigns unguarded; use it only to keep a field coupled to another the bro's own `Awake` assigns.
 - `raw` (`code`): one line per string, emitted indented, inside the template's namespace with only its usings; write any other type the way `make cleanup` leaves it (`Loggers.BMLogger`, `System.Linq.Enumerable`). No prefab variable is in scope.
 

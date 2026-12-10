@@ -27,15 +27,7 @@
             "presetName": "Brade",
             "className": "BladeM",
             "baseClass": "Blade",
-            "heroType": "Blade",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ]
+            "heroType": "Blade"
         },
         {
             "presetName": "BoondockBros",
@@ -92,14 +84,6 @@
             "className": "BrobocopM",
             "baseClass": "Brobocop",
             "heroType": "Brobocop",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ],
             "postSpriteFixes": [
                 {
                     "type": "replaceIfVanilla",
@@ -115,16 +99,7 @@
             "presetName": "BroCeasar",
             "className": "BroCeasarM",
             "baseClass": "BroCeasar",
-            "heroType": "HaleTheBro",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "HaleTheBro"
         },
         {
             "presetName": "Brochete",
@@ -136,17 +111,7 @@
             "presetName": "BroctorDeath",
             "className": "BrocSnipesM",
             "baseClass": "BrocSnipes",
-            "heroType": "Broc",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand",
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "Broc"
         },
         {
             "presetName": "BrodellWalker",
@@ -158,15 +123,7 @@
             "presetName": "Broden",
             "className": "BrodenM",
             "baseClass": "Broden",
-            "heroType": "Broden",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ]
+            "heroType": "Broden"
         },
         {
             "presetName": "BroDredd",
@@ -184,15 +141,7 @@
             "presetName": "BurtBrommer",
             "className": "BroGummerM",
             "baseClass": "BroGummer",
-            "heroType": "BroGummer",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ]
+            "heroType": "BroGummer"
         },
         {
             "presetName": "BroHard",
@@ -217,14 +166,6 @@
             "className": "BrominatorM",
             "baseClass": "Brominator",
             "heroType": "Brominator",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ],
             "postSpriteFixes": [
                 {
                     "type": "replaceIfVanilla",
@@ -272,15 +213,7 @@
             "presetName": "Bronan",
             "className": "BronanTheBrobarianM",
             "baseClass": "BronanTheBrobarian",
-            "heroType": "BronanTheBrobarian",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ]
+            "heroType": "BronanTheBrobarian"
         },
         {
             "presetName": "SethBrondle",
@@ -292,16 +225,7 @@
             "presetName": "BroneyRoss",
             "className": "BroneyRossM",
             "baseClass": "BroneyRoss",
-            "heroType": "BroneyRoss",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "BroneyRoss"
         },
         {
             "presetName": "BroniversalSoldier",
@@ -332,16 +256,7 @@
             "presetName": "BronnarJensen",
             "className": "BronnarJensenM",
             "baseClass": "BronnarJensen",
-            "heroType": "BronnarJensen",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "BronnarJensen"
         },
         {
             "presetName": "BroInBlack",
@@ -374,14 +289,6 @@
             "className": "BroveHeartM",
             "baseClass": "BroveHeart",
             "heroType": "BroveHeart",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ],
             "postSpriteFixes": [
                 {
                     "type": "replaceIfVanilla",
@@ -520,14 +427,6 @@
             "className": "IndianaBronesM",
             "baseClass": "IndianaBrones",
             "heroType": "IndianaBrones",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewDuckingFrames"
-                    ]
-                }
-            ],
             "postSpriteFixes": [
                 {
                     "type": "replaceIfVanilla",
@@ -574,16 +473,7 @@
             "presetName": "LeeBroxmas",
             "className": "LeeBroxmasM",
             "baseClass": "LeeBroxmas",
-            "heroType": "LeeBroxmas",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "LeeBroxmas"
         },
         {
             "presetName": "MacBrover",
@@ -647,14 +537,6 @@
             "className": "ScorpionBroM",
             "baseClass": "ScorpionBro",
             "heroType": "ScorpionBro",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ],
             "meleeStartGuards": [
                 {
                     "type": "raw",
@@ -689,15 +571,7 @@
             "presetName": "TheBrode",
             "className": "TheBrodeM",
             "baseClass": "TheBrode",
-            "heroType": "TheBrode",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ]
+            "heroType": "TheBrode"
         },
         {
             "presetName": "TheBrofessional",
@@ -748,14 +622,6 @@
             "className": "TheBrolanderM",
             "baseClass": "TheBrolander",
             "heroType": "TheBrolander",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "doRollOnLand"
-                    ]
-                }
-            ],
             "cacheResyncs": [
                 {
                     "type": "raw",
@@ -780,31 +646,13 @@
             "presetName": "TollBroad",
             "className": "TollBroadM",
             "baseClass": "TollBroad",
-            "heroType": "TollBroad",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "TollBroad"
         },
         {
             "presetName": "TrentBroser",
             "className": "TrentBroserM",
             "baseClass": "TrentBroser",
-            "heroType": "TrentBroser",
-            "awakeFixes": [
-                {
-                    "type": "prefabCopy",
-                    "fields": [
-                        "useNewHighFivingFrames",
-                        "hasNewAirFlexFrames"
-                    ]
-                }
-            ]
+            "heroType": "TrentBroser"
         },
         {
             "presetName": "VanDammeBro",

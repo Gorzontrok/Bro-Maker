@@ -16,54 +16,6 @@ namespace BroMakerLib.Extensions
         private static readonly AccessTools.FieldRef<SpriteBase, Texture> spriteTexture = AccessTools.FieldRefAccess<SpriteBase, Texture>("texture");
         private static readonly AccessTools.FieldRef<SpriteBase, Mesh> spriteMesh = AccessTools.FieldRefAccess<SpriteBase, Mesh>("mesh");
 
-        /// <summary>Before base.Awake()</summary>
-        /// <param name="hero"></param>
-        /// <param name="character"></param>
-        [AllowedRPC]
-        public static void AssignNullVariables(this ICustomHero hero, BroBase character)
-        {
-            if (hero.Character == null)
-            {
-                throw new NullReferenceException("AssignNullVariables: ICustomHero.character is null");
-            }
-
-            BroBase heroCharacter = hero.Character;
-            BMLogger.Debug($"AssignNullVariables: {heroCharacter.GetType()}: Start Assigning null variables from {character.GetType()}.");
-
-            // Global
-            heroCharacter.SetFieldValue("sprite", heroCharacter.Sprite());
-            heroCharacter.gunSprite = character.gunSprite;
-            heroCharacter.soundHolder = heroCharacter.soundHolder ?? character.soundHolder;
-            heroCharacter.soundHolderFootSteps = heroCharacter.soundHolderFootSteps ?? character.soundHolderFootSteps;
-            heroCharacter.soundHolderVoice = heroCharacter.soundHolderVoice ?? character.soundHolderVoice;
-            heroCharacter.gibs = character.gibs;
-            heroCharacter.player1Bubble = character.player1Bubble;
-            heroCharacter.player2Bubble = character.player2Bubble;
-            heroCharacter.player3Bubble = character.player3Bubble;
-            heroCharacter.player4Bubble = character.player4Bubble;
-            heroCharacter.blood = character.blood;
-            heroCharacter.heroTrailPrefab = character.heroTrailPrefab;
-            if (heroCharacter.faderSpritePrefab == null)
-            {
-                heroCharacter.faderSpritePrefab = character.faderSpritePrefab;
-            }
-            heroCharacter.high5Bubble = character.high5Bubble;
-            heroCharacter.projectile = character.projectile;
-            heroCharacter.jetPackSprite = character.jetPackSprite;
-            if (heroCharacter.specialGrenade == null)
-            {
-                heroCharacter.specialGrenade = LoadBroforceObjects.GetGrenadeFromName(string.Empty);
-            }
-            heroCharacter.specialGrenade.playerNum = heroCharacter.playerNum;
-            heroCharacter.heroType = character.heroType;
-            heroCharacter.canUnFreeze = character.canUnFreeze;
-            heroCharacter.SetFieldValue("wallDragAudio", character.GetFieldValue<AudioSource>("wallDragAudio"));
-            heroCharacter.parachute = heroCharacter.GetComponentInChildren<Parachute>(true);
-            heroCharacter.SetOwner(character.Owner);
-
-            BMLogger.Debug($"AssignNullVariables: {heroCharacter.GetType()}: Has finish assigning null variables.");
-        }
-
         /// <summary>Before Awake</summary>
         [AllowedRPC]
         public static void FixOtherComponentValues(this ICustomHero hero)
@@ -114,37 +66,20 @@ namespace BroMakerLib.Extensions
         }
 
         /// <summary>Before Awake</summary>
-        /// <param name="hero"></param>
-        /// <param name="serializedValuesCopied">
-        /// `true` when the vanilla prefab's serialized values have already been copied onto the bro, so null variables aren't assigned from the vanilla component.
-        /// </param>
-        /// <exception cref="NullReferenceException"></exception>
         [AllowedRPC]
-        public static void SetupCustomHero(this ICustomHero hero, bool serializedValuesCopied)
+        public static void SetupCustomHero(this ICustomHero hero)
         {
             BroBase otherBroComponent = hero.GetTheOtherBroBaseComponent();
             if (otherBroComponent != null)
             {
-                if (serializedValuesCopied)
+                if (hero.Character.specialGrenade == null)
                 {
-                    if (hero.Character.specialGrenade == null)
-                    {
-                        hero.Character.specialGrenade = LoadBroforceObjects.GetGrenadeFromName(string.Empty);
-                    }
-                    hero.Character.SetOwner(otherBroComponent.Owner);
+                    hero.Character.specialGrenade = LoadBroforceObjects.GetGrenadeFromName(string.Empty);
                 }
-                else
-                {
-                    hero.AssignNullVariables(otherBroComponent);
-                }
+                hero.Character.SetOwner(otherBroComponent.Owner);
                 Type type = otherBroComponent.GetType();
                 UnityEngine.Object.DestroyImmediate(otherBroComponent);
                 BMLogger.Debug($"SetupCustomHero: Has destroy {type} component.");
-                if (!hero.Info.parameters.ContainsKey("BetterAnimation"))
-                {
-                    hero.Info.parameters["BetterAnimation"] = true;
-                    hero.Info.BetterAnimationDefaulted = true;
-                }
                 hero.Info.ReadParameters(hero.Character);
                 BMLogger.Debug("SetupCustomHero: Has read parameters");
             }
@@ -179,12 +114,6 @@ namespace BroMakerLib.Extensions
 
             // Validate all variant lists
             ValidateVariantLists(hero.Info);
-
-            // Set canCeilingHang to true by default 
-            if (!info.beforeAwake.ContainsKey("canCeilingHang"))
-            {
-                info.beforeAwake.Add("canCeilingHang", true);
-            }
 
             // Setup vanilla bro
             if (!(hero is CustomHero))
@@ -377,7 +306,7 @@ namespace BroMakerLib.Extensions
         {
             hero.Character = hero as BroBase;
             hero.Info = LoadHero.currentInfo;
-            hero.SetupCustomHero(true);
+            hero.SetupCustomHero();
             hero.Info.BeforeAwake(hero);
             // The game's Awake resets maxFallSpeed to this once the bro has its parachute.
             hero.Character.SetFieldValue("originalMaxFallSpeed", hero.Character.maxFallSpeed);

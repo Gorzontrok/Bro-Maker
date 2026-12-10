@@ -75,19 +75,6 @@ namespace BroMakerLib.Vanilla.Bros
             try
             {
                 this.StandardBeforeAwake();
-
-                if (Info.BetterAnimationDefaulted)
-                {
-                    BronanTheBrobarian awakePrefab = HeroController.GetHeroPrefab(HeroType.BronanTheBrobarian).As<BronanTheBrobarian>();
-                    if (awakePrefab != null)
-                    {
-                        if (!Info.beforeAwake.ContainsKey("doRollOnLand"))
-                        {
-                            doRollOnLand = awakePrefab.doRollOnLand;
-                        }
-                    }
-                }
-
                 specialAbility = AbilityFactory.CreateSpecial(Info.special, this);
                 meleeAbility = AbilityFactory.CreateMelee(Info.melee, this);
                 passives = AbilityFactory.CreatePassives(Info.passives, this);

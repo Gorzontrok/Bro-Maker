@@ -75,23 +75,6 @@ namespace BroMakerLib.Vanilla.Bros
             try
             {
                 this.StandardBeforeAwake();
-
-                if (Info.BetterAnimationDefaulted)
-                {
-                    BronnarJensen awakePrefab = HeroController.GetHeroPrefab(HeroType.BronnarJensen).As<BronnarJensen>();
-                    if (awakePrefab != null)
-                    {
-                        if (!Info.beforeAwake.ContainsKey("useNewHighFivingFrames"))
-                        {
-                            useNewHighFivingFrames = awakePrefab.useNewHighFivingFrames;
-                        }
-                        if (!Info.beforeAwake.ContainsKey("hasNewAirFlexFrames"))
-                        {
-                            hasNewAirFlexFrames = awakePrefab.hasNewAirFlexFrames;
-                        }
-                    }
-                }
-
                 specialAbility = AbilityFactory.CreateSpecial(Info.special, this);
                 meleeAbility = AbilityFactory.CreateMelee(Info.melee, this);
                 passives = AbilityFactory.CreatePassives(Info.passives, this);

@@ -1,17 +1,18 @@
 # Custom hero base classes
 
-`[HeroPreset("Name", HeroType.X)]` registers a `CustomHero` (gun) or `SwordHero` (melee) bro; the `HeroType` picks the vanilla prefab cloned as its base (default `Rambro`).
+`[HeroPreset("Name", HeroType.X)]` registers a `CustomHero` (gun) or `SwordHero` (melee) bro; the `HeroType` picks the vanilla prefab cloned as its base (default `Rambro`). The bro starts with every serialized value that prefab's bro component holds in `BroBase` and its base classes; a `SwordHero` keeps `meleeType` `Knife`.
 
 ## Lifecycle
 
 ```
 PrefabSetup()   once per prefab, from LoadHero.CreateOriginal
+  serialized fields copied from the vanilla bro component
   BeforePrefabSetup()
   sound holders cloned from the vanilla prefab
   AssignDirectoryPaths(LoadHero.currentInfo.path)
   LoadSettings()
   Character = this; Info = LoadHero.currentInfo
-  SetupCustomHero(false)
+  SetupCustomHero()
   AfterPrefabSetup()
 
 Awake()         per instance

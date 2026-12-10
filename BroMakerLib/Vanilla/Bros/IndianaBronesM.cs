@@ -82,19 +82,6 @@ namespace BroMakerLib.Vanilla.Bros
             try
             {
                 this.StandardBeforeAwake();
-
-                if (Info.BetterAnimationDefaulted)
-                {
-                    IndianaBrones awakePrefab = HeroController.GetHeroPrefab(HeroType.IndianaBrones).As<IndianaBrones>();
-                    if (awakePrefab != null)
-                    {
-                        if (!Info.beforeAwake.ContainsKey("useNewDuckingFrames"))
-                        {
-                            useNewDuckingFrames = awakePrefab.useNewDuckingFrames;
-                        }
-                    }
-                }
-
                 specialAbility = AbilityFactory.CreateSpecial(Info.special, this);
                 meleeAbility = AbilityFactory.CreateMelee(Info.melee, this);
                 passives = AbilityFactory.CreatePassives(Info.passives, this);

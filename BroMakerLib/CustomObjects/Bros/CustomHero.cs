@@ -463,6 +463,19 @@ namespace BroMakerLib.CustomObjects.Bros
 
         void ICustomHero.PrefabSetup()
         {
+            foreach (BroBase vanilla in GetComponents<BroBase>())
+            {
+                if (vanilla != this)
+                {
+                    LoadHero.CopySerializedFields(vanilla, this);
+                }
+            }
+            // Blade's ThrowingKnife melee runs only in Blade's own class.
+            if (this is SwordHero)
+            {
+                meleeType = MeleeType.Knife;
+            }
+
             BeforePrefabSetup();
             HeroType baseHeroType = SoundHolderHeroType;
             // Use base hero type if SoundHolderHeroType is unassigned
@@ -551,7 +564,7 @@ namespace BroMakerLib.CustomObjects.Bros
             }
 
             // Setup CustomHero from original bro component and destroy it
-            this.SetupCustomHero(false);
+            this.SetupCustomHero();
 
             AfterPrefabSetup();
         }
